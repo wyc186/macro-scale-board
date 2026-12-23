@@ -1,0 +1,445 @@
+{
+  "as_of": "2026-12-11",
+  "generated": "2026-12-11",
+  "balances": [
+    {
+      "id": "T1",
+      "name": "全球利率与美元",
+      "subs": [
+        {
+          "name": "中国10Y",
+          "value": 1.5484,
+          "pct": 0.04,
+          "n": 1250,
+          "score": 1,
+          "weight": 0.2,
+          "rule": "P<=20 +1 / P>=80 -1",
+          "last_date": "2026-12-07",
+          "note": null,
+          "forced_ok": false
+        },
+        {
+          "name": "美债2Y突破(20日通道)",
+          "value": 4.79,
+          "pct": null,
+          "n": 1250,
+          "score": 0,
+          "weight": 0.25,
+          "rule": "上破4.88 -> -1；下破4.46 -> +1；带内 0",
+          "last_date": "2026-12-07",
+          "note": "通道上沿 4.880 / 下沿 4.460；当前分位 87.0（仅参考）",
+          "forced_ok": true
+        },
+        {
+          "name": "美债2s10s",
+          "value": 22.0,
+          "pct": 53.28,
+          "n": 1250,
+          "score": 0,
+          "weight": 0.2,
+          "rule": "倒挂(<0) -1 / P>=80 +1",
+          "last_date": "2026-12-07",
+          "note": "单位 bp",
+          "forced_ok": false
+        },
+        {
+          "name": "中美10Y利差60日变化",
+          "value": 40.0,
+          "pct": null,
+          "n": 60,
+          "score": -1,
+          "weight": 0.15,
+          "rule": ">=+25bp -1 / <=-25bp +1",
+          "last_date": "2026-12-07",
+          "note": "单位 bp",
+          "forced_ok": true
+        },
+        {
+          "name": "美元指数60日变化",
+          "value": 5.1,
+          "pct": null,
+          "n": 60,
+          "score": -1,
+          "weight": 0.2,
+          "rule": ">=+3% -1 / <=-3% +1",
+          "last_date": "2026-12-08",
+          "note": "单位 %",
+          "forced_ok": true
+        }
+      ],
+      "score": -0.15,
+      "direction": 0,
+      "confidence": "低",
+      "layer": "allocation",
+      "style_tilt": -0.15,
+      "style": "不表态",
+      "regime": "中性",
+      "base": {
+        "evidence": [
+          {
+            "name": "中美利差连续120日>200bp",
+            "hold": true,
+            "value": 346.0
+          },
+          {
+            "name": "美10Y连续60日>5.0%",
+            "hold": false,
+            "value": 5.01
+          },
+          {
+            "name": "TIPS10Y连续60日>2.5%",
+            "hold": true,
+            "value": 2.8
+          },
+          {
+            "name": "下次FOMC隐含加息>=+25bp",
+            "hold": false,
+            "value": 16.6
+          }
+        ],
+        "n_hold": 2,
+        "rebuild": false
+      },
+      "last_date": "2026-12-07"
+    },
+    {
+      "id": "T2",
+      "name": "杠杆",
+      "subs": [
+        {
+          "name": "融资余额20日变化率",
+          "value": -3.2,
+          "pct": 14.92,
+          "n": 1250,
+          "score": -1,
+          "weight": 0.4,
+          "rule": "P>=80且>2.5% +1 / P<=20且<-2.5% -1",
+          "last_date": "2026-12-07",
+          "note": "单位 %",
+          "forced_ok": false
+        },
+        {
+          "name": "距3年峰值回撤",
+          "value": 27.31,
+          "pct": null,
+          "n": 750,
+          "score": -1,
+          "weight": 0.35,
+          "rule": ">=15% -1 / <=3% +1",
+          "last_date": "2026-12-07",
+          "note": "单位 %",
+          "forced_ok": true
+        },
+        {
+          "name": "平均维持担保比例",
+          "value": 249.2,
+          "pct": 9.8,
+          "n": 1250,
+          "score": -1,
+          "weight": 0.25,
+          "rule": "P<=15或<180% -1 / P>=70 +1",
+          "last_date": "2026-12-07",
+          "note": "单位 %",
+          "forced_ok": false
+        }
+      ],
+      "score": -1.0,
+      "direction": -1,
+      "confidence": "高",
+      "last_date": "2026-12-07"
+    },
+    {
+      "id": "T3",
+      "name": "商品分化与趋势",
+      "subs": [
+        {
+          "name": "DISP 分化度",
+          "value": 6.92,
+          "pct": 76.04,
+          "n": 1250,
+          "score": 1,
+          "weight": 0.35,
+          "rule": "P>=75 +1 / P<=25 -1",
+          "last_date": "2026-12-07",
+          "note": "20日收益截面标准差 %",
+          "forced_ok": false
+        },
+        {
+          "name": "EFF 趋势效率",
+          "value": 0.203,
+          "pct": 42.04,
+          "n": 1250,
+          "score": 0,
+          "weight": 0.35,
+          "rule": "P>=70 +1 / P<=30 -1",
+          "last_date": "2026-12-07",
+          "note": "品种均值 0-1",
+          "forced_ok": false
+        },
+        {
+          "name": "趋势广度",
+          "value": 33.3,
+          "pct": 30.88,
+          "n": 1250,
+          "score": 0,
+          "weight": 0.3,
+          "rule": ">=70% +1 / <=30% -1",
+          "last_date": "2026-12-07",
+          "note": "收盘>MA60 占比 %",
+          "forced_ok": false
+        }
+      ],
+      "score": 0.35,
+      "direction": 1,
+      "confidence": "中",
+      "trigger": null,
+      "last_date": "2026-12-07"
+    },
+    {
+      "id": "T4",
+      "name": "股票内部结构",
+      "subs": [
+        {
+          "name": "大小盘20日相对(1000-300)",
+          "value": -6.46,
+          "pct": 5.96,
+          "n": 1250,
+          "score": -1,
+          "weight": 0.4,
+          "rule": "P>=70 +1(小盘) / P<=30 -1(大盘)",
+          "last_date": "2026-12-07",
+          "note": "单位 %",
+          "forced_ok": false
+        },
+        {
+          "name": "红利vs科技20日相对",
+          "value": -5.59,
+          "pct": 26.2,
+          "n": 1250,
+          "score": 1,
+          "weight": 0.35,
+          "rule": "P>=70 -1(防御) / P<=30 +1(进攻)",
+          "last_date": "2026-12-08",
+          "note": "单位 %",
+          "forced_ok": false
+        },
+        {
+          "name": "市场宽度(净新高占比)",
+          "value": 8.41,
+          "pct": 74.6,
+          "n": 250,
+          "score": 1,
+          "weight": 0.25,
+          "rule": "1年分位 P>=70 +1 / P<=30 -1",
+          "last_date": "2026-12-11",
+          "note": "分母用当前上市家数 5400（近似）；规则 v1.2.1 微调",
+          "forced_ok": false
+        }
+      ],
+      "score": 0.2,
+      "direction": 0,
+      "confidence": "低",
+      "last_date": "2026-12-08"
+    },
+    {
+      "id": "T5",
+      "name": "资金面",
+      "subs": [
+        {
+          "name": "ETF净流入(5日/市值)",
+          "value": 1.802,
+          "pct": 78.04,
+          "n": 1250,
+          "score": 1,
+          "weight": 0.45,
+          "rule": "P>=75 +1 / P<=25 -1",
+          "last_date": "2026-12-07",
+          "note": "单位 %，仅沪市股票型ETF",
+          "forced_ok": false
+        },
+        {
+          "name": "融资买入/融资余额(20日均)",
+          "value": 6.785,
+          "pct": 68.68,
+          "n": 1250,
+          "score": 0,
+          "weight": 0.3,
+          "rule": "P>=75 +1 / P<=25 -1",
+          "last_date": "2026-12-07",
+          "note": "杠杆换手，单位 %",
+          "forced_ok": false
+        },
+        {
+          "name": "偏股基金新发(3月滚动)",
+          "value": 142.5,
+          "pct": 1.0869565217391304,
+          "n": 46,
+          "score": -1,
+          "weight": 0.25,
+          "rule": "P>=75 +1 / P<=25 -1",
+          "last_date": "2026-12-01",
+          "note": "单位 亿份",
+          "forced_ok": false
+        }
+      ],
+      "score": 0.2,
+      "direction": 0,
+      "confidence": "低",
+      "last_date": "2026-12-07"
+    },
+    {
+      "id": "T6",
+      "name": "盈利与风险溢价",
+      "subs": [
+        {
+          "name": "ERP",
+          "value": 6.33,
+          "pct": 49.166666666666664,
+          "n": 60,
+          "score": 0,
+          "weight": 0.45,
+          "rule": "P>=80 +1 / P<=20 -1",
+          "last_date": "2026-12-07",
+          "note": "1/PE-10Y，单位 pp",
+          "forced_ok": false
+        },
+        {
+          "name": "全A中位PB十年分位",
+          "value": 2.2,
+          "pct": 14.772727272727273,
+          "n": 264,
+          "score": 1,
+          "weight": 0.25,
+          "rule": "<=20 +1 / >=80 -1",
+          "last_date": "2026-12-07",
+          "note": "单位 %",
+          "forced_ok": false
+        },
+        {
+          "name": "隐含EPS同比",
+          "value": -9.31,
+          "pct": null,
+          "n": 249,
+          "score": -1,
+          "weight": 0.3,
+          "rule": ">=+8% +1 / <=-2% -1",
+          "last_date": "2026-12-07",
+          "note": "单位 %",
+          "forced_ok": true
+        }
+      ],
+      "score": -0.05,
+      "direction": 0,
+      "confidence": "低",
+      "last_date": "2026-12-07"
+    }
+  ],
+  "composite": {
+    "R": 0.571,
+    "D": -1,
+    "N": 2,
+    "Wp": 0.75,
+    "Wm": 1.0,
+    "scenario": "LOW_COVERAGE"
+  },
+  "validation": {
+    "triple": {
+      "status": "NEUTRAL",
+      "pct_sent": 44.8,
+      "pct_cta": 16.2,
+      "pct_macro": 2.3,
+      "as_of": "2026-12-10"
+    },
+    "width": {
+      "status": "NORMAL",
+      "gap": 36.8,
+      "gap_rank": 49.7,
+      "as_of": "2026-12-10"
+    },
+    "analog": {
+      "status": "PENDING",
+      "reason": "类比引擎在 Day4 接入（移植 kp analog_*.py）"
+    },
+    "risk_gate": {
+      "status": "NORMAL",
+      "triggers": [],
+      "BAMLH0A0HYM2": 3.65,
+      "VIXCLS": 20.73,
+      "DXY_20d": 2.05
+    },
+    "events": {
+      "status": "NORMAL",
+      "multiplier": 1.0,
+      "n": 0
+    },
+    "position_multiplier": 1.0,
+    "notes": []
+  },
+  "global_pricing": {
+    "id": "T7",
+    "name": "全球定价（独立）",
+    "date": "2026-12-08",
+    "score": -0.286,
+    "direction": 0,
+    "confidence": "低",
+    "subs": [
+      {
+        "name": "加密风险偏好(BTC/ETH/SOL)",
+        "value": 0.215,
+        "score": -0.57,
+        "weight": 0.45
+      },
+      {
+        "name": "股指定价(SPX)",
+        "value": 0.655,
+        "score": 0.31,
+        "weight": 0.35
+      },
+      {
+        "name": "黄金避险(GOLD,反向)",
+        "value": 0.845,
+        "score": -0.69,
+        "weight": 0.2
+      }
+    ],
+    "note": "不参与 A股共振度：实测对次日上证命中 47.9%、corr -0.046"
+  },
+  "divergence": {
+    "date": "2026-12-08",
+    "btc_p": 0.245,
+    "spx_p": 0.655,
+    "btc_minus_spx": -0.41,
+    "state": "股指强 / 加密弱"
+  },
+  "policy_pricing": {
+    "meeting_end": "2027-01-28T04:59:00Z",
+    "title": "Fed Decision in January?",
+    "dist": {
+      "50+ bps decrease": 0.0075,
+      "25 bps decrease": 0.0095,
+      "No change": 0.315,
+      "25 bps increase": 0.665,
+      "50+ bps increase": 0.0115
+    },
+    "expected_bp": 16.6,
+    "vol24": 2827347.1611849996
+  },
+  "quadrant": {
+    "odds": {
+      "GOLD": 0.845,
+      "BTC": 0.245
+    },
+    "windows": {
+      "GOLD": {
+        "hours_to_resolve": 10.0,
+        "in_window": false
+      },
+      "BTC": {
+        "hours_to_resolve": 5.0,
+        "in_window": false
+      }
+    },
+    "valid": false,
+    "note": "不在任何品种的决策窗口内，p 可能已包含结果"
+  }
+}

@@ -1,0 +1,40 @@
+head c33c09be
+files 534
+blob 0 / 534
+blob 25 / 534
+blob 50 / 534
+blob 75 / 534
+blob 100 / 534
+blob 125 / 534
+blob 150 / 534
+blob 175 / 534
+HTTP 403 POST /git/blobs {
+  "documentation_url": "https://docs.github.com/free-pro-team@latest/rest/overview/rate-limits-for-the-rest-api#about-secondary-rate-limits",
+  "message": "You have exceeded a secondary rate limit. Please wait a few minutes before you try again. For more on scraping GitHub and how it may affect yo
+HTTP 403 POST /git/blobs {
+  "documentation_url": "https://docs.github.com/free-pro-team@latest/rest/overview/rate-limits-for-the-rest-api#about-secondary-rate-limits",
+  "message": "You have exceeded a secondary rate limit. Please wait a few minutes before you try again. For more on scraping GitHub and how it may affect yo
+HTTP 403 POST /git/blobs {
+  "documentation_url": "https://docs.github.com/free-pro-team@latest/rest/overview/rate-limits-for-the-rest-api#about-secondary-rate-limits",
+  "message": "You have exceeded a secondary rate limit. Please wait a few minutes before you try again. For more on scraping GitHub and how it may affect yo
+blob 200 / 534
+blob 225 / 534
+blob 250 / 534
+blob 275 / 534
+blob 300 / 534
+blob 325 / 534
+blob 350 / 534
+HTTP 403 POST /git/blobs {
+  "documentation_url": "https://docs.github.com/free-pro-team@latest/rest/overview/rate-limits-for-the-rest-api#about-secondary-rate-limits",
+  "message": "You have exceeded a secondary rate limit. Please wait a few minutes before you try again. For more on scraping GitHub and how it may affect yo
+HTTP 403 POST /git/blobs {
+  "documentation_url": "https://docs.github.com/free-pro-team@latest/rest/overview/rate-limits-for-the-rest-api#about-secondary-rate-limits",
+  "message": "You have exceeded a secondary rate limit. Please wait a few minutes before you try again. For more on scraping GitHub and how it may affect yo
+HTTP 403 POST /git/blobs {
+  "documentation_url": "https://docs.github.com/free-pro-team@latest/rest/overview/rate-limits-for-the-rest-api#about-secondary-rate-limits",
+  "message": "You have exceeded a secondary rate limit. Please wait a few minutes before you try again. For more on scraping GitHub and how it may affect yo
+blob 375 / 534
+blob 400 / 534
+blob 425 / 534
+blob 450 / 534
+blob 475 / 534

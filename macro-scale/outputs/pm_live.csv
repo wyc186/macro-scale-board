@@ -1,0 +1,7 @@
+﻿asset,event,p_up,drift,path_vol,chg6h,band,band_n,band_win,mean_ret,mean_abs,vol24,end
+SPX,S&P 500 (SPX) Up or Down on Decemb,0.41,-0.115,0.048,-0.03,<10pp,39.0,64.1,0.313,0.596,5573.0,2026-12-09T21:00:00Z
+NDX,无未结算盘口,,,,,,,,,,,
+GOLD,Gold (XAUUSD) Up or Down on Decemb,0.505,0.0,0.055,0.13,<10pp,19.0,36.8,-0.221,0.772,1171.0,2026-12-09T22:00:00Z
+BTC,Bitcoin Up or Down on December 9?,0.87,0.37,0.128,0.125,35pp+,2.0,100.0,2.13,2.13,35995.0,2026-12-09T17:00:00Z
+ETH,Ethereum Up or Down on December 9?,0.74,0.24,0.084,0.1,20-35pp,4.0,50.0,0.763,1.307,2699.0,2026-12-09T17:00:00Z
+SOL,Solana Up or Down on December 9?,0.79,0.305,0.095,0.11,20-35pp,3.0,100.0,2.682,2.682,3195.0,2026-12-09T17:00:00Z

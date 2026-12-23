@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多天平 · 交易仪表盘 2026-12-22</title>
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#252b35;--fg:#e6e8eb;--mut:#8b93a1;--up:#3fb950;--dn:#f85149;--warn:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:24px}
+h1{font-size:20px;margin:0 0 4px} .sub{color:var(--mut);font-size:12px;margin-bottom:20px}
+h2{font-size:15px;margin:28px 0 12px;padding-left:8px;border-left:3px solid #2f81f7}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card .t{color:var(--mut);font-size:12px} .card .v{font-size:24px;font-weight:600;margin:6px 0}
+.card .s{color:var(--mut);font-size:12px}
+.card.good{border-color:#1f6f3a} .card.warn{border-color:#7a5a12}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:13px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:500;font-size:12px;background:#12161c}
+tr:last-child td{border-bottom:none}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.mini ul{margin:6px 0 0 0;padding-left:18px;color:var(--mut);font-size:12px}
+.log{background:#0b0e12;border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.6 Consolas,monospace;color:#9aa4b2;white-space:pre-wrap;max-height:240px;overflow:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<h1>多天平 · 交易仪表盘</h1>
+<div class="sub">生成于 2026-12-22 16:10（北京）｜ 规则 v1.3 ｜ 快照 2026-12-22</div>
+
+<div class="cards">
+<div class="card "><div class="t">共振度 R</div><div class="v">0.636</div><div class="s">W⁺=0.464 W⁻=0.812 N=6</div></div>
+<div class="card warn"><div class="t">方向 D</div><div class="v">−1 避险端</div><div class="s">高冲突</div></div>
+<div class="card "><div class="t">T6 全球定价</div><div class="v">-0.16</div><div class="s">中 · 独立参与共振</div></div>
+<div class="card "><div class="t">跨资产背离</div><div class="v">None</div><div class="s">缺少盘口：SPX → 不算背离</div></div>
+<div class="card "><div class="t">政策定价</div><div class="v">21.3bp</div><div class="s">Fed Decision in January?</div></div>
+<div class="card "><div class="t">象限置信度</div><div class="v">窗口外</div><div class="s">不在决策窗口，p 已含结果</div></div>
+</div>
+
+<h2>六架天平</h2>
+<table class=""><thead><tr><th>天平</th><th>T</th><th>方向</th><th>置信度</th><th>最新数据</th></tr></thead><tbody><tr><td><b>T1</b> 全球利率与美元</td><td>-0.11</td><td>中性 0</td><td>低</td><td>2026-12-21</td></tr><tr><td><b>T3</b> 杠杆</td><td>-0.82</td><td>避险端 −1</td><td>低</td><td>2026-12-21</td></tr><tr><td><b>T5</b> 商品天平（KP 三合一）</td><td>0.48</td><td>风险端 +1</td><td>中</td><td>2026-12-21</td></tr><tr><td><b>T4</b> 资金面</td><td>0.20</td><td>中性 0</td><td>低</td><td>2026-12-21</td></tr><tr><td><b>T2</b> 盈利与风险溢价</td><td>-0.30</td><td>中性 0</td><td>中</td><td>2026-12-21</td></tr></tbody></table>
+<div class="mini"><b>T1 底座证据 2/4</b><ul><li>✔ 中美利差连续120日>200bp（350.0）</li><li>✘ 美10Y连续60日>5.0%（5.02）</li><li>✔ TIPS10Y连续60日>2.5%（2.87）</li><li>✘ 下次FOMC隐含加息>=+25bp（21.3）</li></ul></div>
+
+<h2>每日预测记分板</h2>
+<table class=""><thead><tr><th>标的</th><th>模型</th><th>MAE(点)</th><th>方向命中</th><th>样本</th></tr></thead><tbody><tr><td>S&P500</td><td>F0</td><td>89.50</td><td>100%</td><td>10</td></tr><tr><td></td><td>F1</td><td>97.94</td><td>50%</td><td>10</td></tr><tr><td></td><td>F2</td><td>110.02</td><td>30%</td><td>10</td></tr><tr><td></td><td>F3</td><td>102.69</td><td>40%</td><td>10</td></tr><tr><td>上证综指</td><td>F0</td><td>9.52</td><td>100%</td><td>10</td></tr><tr><td></td><td>F1</td><td>10.57</td><td>60%</td><td>10</td></tr><tr><td></td><td>F2</td><td>9.79</td><td>80%</td><td>10</td></tr><tr><td></td><td>F3</td><td>10.18</td><td>60%</td><td>10</td></tr></tbody></table>
+<div class="sub">F0 是基线（昨收不变），不参与方向统计。</div>
+
+<h2>三方对照：盘口 / 模型 / 实际</h2>
+<table class=""><thead><tr><th>日期</th><th>盘口 p</th><th>盘口隐含</th><th>F3</th><th>F4</th><th>实际</th></tr></thead><tbody><tr><td>2026-12-08</td><td>—</td><td>—</td><td>-0.0061</td><td>—</td><td>0.0048</td></tr><tr><td>2026-12-09</td><td>0.350</td><td>-0.0023</td><td>-0.0063</td><td>-0.0022</td><td>0.0001</td></tr><tr><td>2026-12-10</td><td>0.295</td><td>-0.0031</td><td>-0.0062</td><td>-0.0031</td><td>-0.0291</td></tr><tr><td>2026-12-11</td><td>—</td><td>—</td><td>-0.0100</td><td>—</td><td>0.0028</td></tr><tr><td>2026-12-14</td><td>—</td><td>—</td><td>-0.0069</td><td>—</td><td>-0.0115</td></tr><tr><td>2026-12-15</td><td>—</td><td>—</td><td>-0.0070</td><td>—</td><td>-0.0130</td></tr><tr><td>2026-12-16</td><td>—</td><td>—</td><td>-0.0091</td><td>—</td><td>0.0117</td></tr><tr><td>2026-12-17</td><td>—</td><td>—</td><td>-0.0078</td><td>—</td><td>0.0319</td></tr><tr><td>2026-12-18</td><td>—</td><td>—</td><td>-0.0006</td><td>—</td><td>0.0146</td></tr><tr><td>2026-12-21</td><td>—</td><td>—</td><td>0.0010</td><td>—</td><td>0.0066</td></tr></tbody></table>
+
+<h2>月度预测</h2>
+<table class=""><thead><tr><th>标的</th><th>目标日</th><th>v_freeze</th><th>v_live</th><th>80% 区间</th></tr></thead><tbody><tr><td>S&P500</td><td>2026-12-31</td><td>7138.29</td><td>7138.29</td><td>6771.19 – 7505.39</td></tr><tr><td>上证综指</td><td>2026-12-31</td><td>3642.53</td><td>3642.53</td><td>3451.44 – 3833.62</td></tr></tbody></table>
+
+<h2>盘口对账（不管有没有交易）</h2>
+<table class=""><thead><tr><th>日期</th><th>标的</th><th>p</th><th>实际</th><th>命中</th><th>强度</th><th>若按阈值</th></tr></thead><tbody><tr><td>2026-12-11</td><td>BTC</td><td>0.175</td><td>跌</td><td>✓</td><td>0.325</td><td>short</td></tr><tr><td>2026-12-11</td><td>GOLD</td><td>0.745</td><td>涨</td><td>✓</td><td>0.245</td><td>none</td></tr><tr><td>2026-12-12</td><td>BTC</td><td>0.905</td><td>涨</td><td>✓</td><td>0.405</td><td>long</td></tr><tr><td>2026-12-14</td><td>BTC</td><td>0.475</td><td>跌</td><td>✓</td><td>0.025</td><td>none</td></tr><tr><td>2026-12-14</td><td>GOLD</td><td>0.230</td><td>跌</td><td>✓</td><td>0.270</td><td>short</td></tr><tr><td>2026-12-15</td><td>BTC</td><td>0.038</td><td>跌</td><td>✓</td><td>0.462</td><td>short</td></tr><tr><td>2026-12-15</td><td>GOLD</td><td>0.850</td><td>涨</td><td>✓</td><td>0.350</td><td>long</td></tr><tr><td>2026-12-16</td><td>BTC</td><td>0.355</td><td>跌</td><td>✓</td><td>0.145</td><td>none</td></tr><tr><td>2026-12-16</td><td>GOLD</td><td>0.100</td><td>跌</td><td>✓</td><td>0.400</td><td>short</td></tr><tr><td>2026-12-18</td><td>BTC</td><td>0.195</td><td>跌</td><td>✓</td><td>0.305</td><td>short</td></tr><tr><td>2026-12-18</td><td>GOLD</td><td>0.165</td><td>跌</td><td>✓</td><td>0.335</td><td>short</td></tr><tr><td>2026-12-19</td><td>BTC</td><td>0.969</td><td>涨</td><td>✓</td><td>0.469</td><td>long</td></tr><tr><td>2026-12-20</td><td>BTC</td><td>0.175</td><td>跌</td><td>✓</td><td>0.325</td><td>short</td></tr><tr><td>2026-12-21</td><td>BTC</td><td>0.215</td><td>跌</td><td>✓</td><td>0.285</td><td>short</td></tr><tr><td>2026-12-21</td><td>GOLD</td><td>0.305</td><td>跌</td><td>✓</td><td>0.195</td><td>none</td></tr></tbody></table>
+<div class="sub">累计 21 条，总命中 20/21；强信号 14/14</div>
+
+<h2>交易记录</h2>
+<div class="log">2026-12-15T13:05:14.798Z OPEN GOLD long p=0.85 sz=0.004 px~3715.6665 {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.0026","avgPx":"3707.8","oid":635335941447}}]}}}
+2026-12-15T17:15:14.543Z CLOSE BTC pnl=-1.95% {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.00034","avgPx":"44979.0","oid":635600741372}}]}}}
+2026-12-15T22:20:20.041Z CLOSE GOLD pnl=-0.10% {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.0026","avgPx":"3704.1","oid":635820192038}}]}}}
+2026-12-16T13:05:16.175Z OPEN GOLD short p=0.1 sz=0.0041 px~3648.5382999999997 {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.0041","avgPx":"3655.1","oid":636345052038}}]}}}
+2026-12-16T22:20:19.409Z CLOSE GOLD pnl=-0.02% {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.0041","avgPx":"3656.0","oid":636811915862}}]}}}
+2026-12-18T08:05:27.620Z OPEN BTC short p=0.195 sz=0.00029 px~44739.841 {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.00029","avgPx":"44833.0","oid":638021002210}}]}}}
+2026-12-18T13:05:22.157Z OPEN GOLD short p=0.165 sz=0.004 px~3650.4345 {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.0031","avgPx":"3657.9","oid":638173290764}}]}}}
+2026-12-18T17:15:16.739Z CLOSE BTC pnl=-1.02% {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.00029","avgPx":"45334.0","oid":638397468477}}]}}}
+2026-12-18T22:20:18.596Z CLOSE GOLD pnl=0.05% {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.0031","avgPx":"3656.1","oid":638574949560}}]}}}
+2026-12-19T08:05:25.954Z OPEN BTC long p=0.969 sz=0.00047 px~47383.077 {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.00047","avgPx":"47286.0","oid":638813166389}}]}}}
+2026-12-19T17:15:13.850Z CLOSE BTC pnl=-0.53% {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.00047","avgPx":"47042.0","oid":638977321985}}]}}}
+2026-12-20T08:05:26.283Z OPEN BTC short p=0.175 sz=0.00031 px~46417.479 {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.00031","avgPx":"46519.0","oid":639247775764}}]}}}
+2026-12-20T17:15:14.771Z CLOSE BTC pnl=-0.67% {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.00031","avgPx":"46830.0","oid":639454322102}}]}}}
+2026-12-21T08:05:34.833Z OPEN BTC short p=0.215 sz=0.00026 px~45842.631 {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.00026","avgPx":"45930.0","oid":639831522396}}]}}}
+2026-12-21T17:15:13.691Z CLOSE BTC pnl=1.90% {"status":"ok","response":{"type":"order","data":{"statuses":[{"filled":{"totalSz":"0.00026","avgPx":"45061.0","oid":640155683643}}]}}}</div>
+
+<div class="sub" style="margin-top:28px">回测结论：v1 六架天平未通过单调性检验（ρ=−0.20, p=0.77），判定无效，仅作对照组。</div>
+</body></html>

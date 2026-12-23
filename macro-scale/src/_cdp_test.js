@@ -1,0 +1,21 @@
+const fs = require('fs');
+const http = require('http');
+const get = (u) => new Promise((res, rej) => http.get(u, r => { let s=''; r.on('data', d=>s+=d); r.on('end', ()=>res(s)); }).on('error', rej));
+(async () => {
+  const list = JSON.parse(await get('http://127.0.0.1:9333/json/list'));
+  const pg = list.find(x => x.type === 'page');
+  console.log('page url', pg.url);
+  const ws = new WebSocket(pg.webSocketDebuggerUrl);
+  let id = 0; const pend = new Map();
+  ws.onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } else if (m.method === 'Runtime.exceptionThrown') console.log('EXC', JSON.stringify(m.params.exceptionDetails).slice(0,500)); else if (m.method === 'Runtime.consoleAPICalled') console.log('LOG', m.params.type, JSON.stringify(m.params.args.map(a=>a.value||a.description)).slice(0,300)); };
+  await new Promise(r => ws.onopen = r);
+  const send = (method, params={}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({id:i, method, params})); });
+  await send('Runtime.enable');
+  await send('Page.enable');
+  const ev = async (expr) => { const r = await send('Runtime.evaluate', {expression: expr, returnByValue: true}); return r.result && r.result.result ? r.result.result.value : JSON.stringify(r).slice(0,300); };
+  console.log('before', await ev("JSON.stringify({R:document.getElementById('ovR').textContent,D:document.getElementById('ovD').textContent,read:document.getElementById('ovhread').textContent,max:document.getElementById('ovhslider').max})"));
+  console.log('set', await ev("(()=>{const s=document.getElementById('ovhslider'); s.value=100; s.dispatchEvent(new Event('input',{bubbles:true})); return s.value})()"));
+  await new Promise(r => setTimeout(r, 500));
+  console.log('after', await ev("JSON.stringify({R:document.getElementById('ovR').textContent,D:document.getElementById('ovD').textContent,read:document.getElementById('ovhread').textContent})"));
+  ws.close();
+})().catch(e => { console.error('ERR', e); process.exit(1); });

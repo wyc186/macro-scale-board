@@ -1,0 +1,20 @@
+﻿import pandas as pd, numpy as np, akshare as ak
+PM="../data/raw/polymarket/"
+d=pd.read_pickle(PM+"path.pkl")
+d["strength"]=(d.p_dec-0.5).abs()
+d["hit"]=((d.p_dec>0.5)==(d.realized_up==1)).astype(float)
+print("== 1) 盘口日内波动 p_vol 是否影响信号准确率 ==")
+d["vt"]=pd.qcut(d.p_vol,3,labels=["低波动","中波动","高波动"])
+print(d.groupby(["vt"],observed=True).agg(n=("hit","size"),命中=("hit",lambda x:round(x.mean()*100,1)),平均强度=("strength",lambda x:round(x.mean(),3))).to_string())
+print()
+print("强信号(|p-.5|>0.25) 内部分层：")
+s=d[d.strength>0.25]
+print(s.groupby("vt",observed=True).agg(n=("hit","size"),命中=("hit",lambda x:round(x.mean()*100,1))).to_string())
+print()
+print("== 2) 信息释放时点 late_share 是否影响准确率 ==")
+d["lt"]=pd.qcut(d.late_share,3,labels=["信息早释放","中","信息晚释放"])
+print(d.groupby("lt",observed=True).agg(n=("hit","size"),命中=("hit",lambda x:round(x.mean()*100,1))).to_string())
+print()
+print("== 3) 路径效率 eff（单边 vs 来回）==")
+d["et"]=pd.qcut(d.eff,3,labels=["来回震荡","中","单边漂移"])
+print(d.groupby("et",observed=True).agg(n=("hit","size"),命中=("hit",lambda x:round(x.mean()*100,1)),强度=("strength","mean")).round(3).to_string())

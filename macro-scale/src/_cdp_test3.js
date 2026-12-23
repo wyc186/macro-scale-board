@@ -1,0 +1,21 @@
+const http = require('http');
+const get = (u) => new Promise((res, rej) => http.get(u, r => { let s=''; r.on('data', d=>s+=d); r.on('end', ()=>res(s)); }).on('error', rej));
+(async () => {
+  const list = JSON.parse(await get('http://127.0.0.1:9333/json/list'));
+  const pg = list.find(x => x.type === 'page');
+  const ws = new WebSocket(pg.webSocketDebuggerUrl);
+  let id = 0; const pend = new Map();
+  const call = (method, params={}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({id:i, method, params})); });
+  ws.onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } else if (m.method === 'Runtime.exceptionThrown') { const d=m.params.exceptionDetails; console.log('EXC', d.lineNumber, d.columnNumber, (d.exception&&d.exception.description||'').slice(0,200), '|', (d.stackTrace||{callFrames:[]}).callFrames.slice(0,5).map(f=>f.functionName+'@'+f.lineNumber).join(' <- ')); } };
+  await new Promise(r => ws.onopen = r);
+  await call('Runtime.enable'); await call('Page.enable');
+  await call('Page.reload');
+  await new Promise(r => setTimeout(r, 5000));
+  console.log('--- after reload done ---');
+  const ex = async (expr) => { const r = await call('Runtime.evaluate', {expression: expr, returnByValue: true}); return r.result && r.result.result ? r.result.result.value : JSON.stringify(r).slice(0,200); };
+  console.log('state', await ex('JSON.stringify({R:document.getElementById("ovR").textContent,read:document.getElementById("ovhread").textContent})'));
+  await ex('(()=>{const s=document.getElementById("ovhslider"); s.value=200; s.dispatchEvent(new Event("input",{bubbles:true})); return 1})()');
+  await new Promise(r => setTimeout(r, 800));
+  console.log('state2', await ex('JSON.stringify({R:document.getElementById("ovR").textContent,read:document.getElementById("ovhread").textContent})'));
+  ws.close();
+})().catch(e => { console.error('ERR', e); process.exit(1); });

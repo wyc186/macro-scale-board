@@ -1,0 +1,20 @@
+const http = require('http');
+const get = (u) => new Promise((res, rej) => http.get(u, r => { let s=''; r.on('data', d=>s+=d); r.on('end', ()=>res(s)); }).on('error', rej));
+(async () => {
+  const list = JSON.parse(await get('http://127.0.0.1:9333/json/list'));
+  const pg = list.find(x => x.type === 'page');
+  const ws = new WebSocket(pg.webSocketDebuggerUrl);
+  let id = 0; const pend = new Map(); let done;
+  const call = (method, params={}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({id:i, method, params})); });
+  const ex = async (expr) => { const r = await call('Runtime.evaluate', {expression: expr, returnByValue: true}); if (r.result && r.result.exceptionDetails) return 'EXC '+JSON.stringify(r.result.exceptionDetails.exception || r.result.exceptionDetails).slice(0,800); return r.result && r.result.result ? r.result.result.value : JSON.stringify(r).slice(0,300); };
+  ws.onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } else if (m.method === 'Runtime.exceptionThrown') console.log('EXC', (m.params.exceptionDetails.stackTrace||{callFrames:[]}).callFrames.map(f=>f.functionName+':'+f.lineNumber).join(' <- '), '|', m.params.exceptionDetails.exception && m.params.exceptionDetails.exception.description ); };
+  await new Promise(r => ws.onopen = r);
+  await call('Runtime.enable');
+  console.log('HR100', await ex('JSON.stringify({R: H.R[100], D: H.D[100], N: document.getElementById("ovN").textContent, sum: document.getElementById("ovsum").textContent.slice(0,80), read: document.getElementById("ovhread").textContent})'));
+  await ex('window.__errs=[]; window.addEventListener("error", e=>window.__errs.push((e.error&&e.error.stack)||e.message)); 1');
+  console.log('set200', await ex('(()=>{const s=document.getElementById("ovhslider"); s.value=200; s.dispatchEvent(new Event("input",{bubbles:true})); return s.value})()'));
+  await new Promise(r => setTimeout(r, 600));
+  console.log('errs', await ex('JSON.stringify(window.__errs).slice(0,1200)'));
+  console.log('now', await ex('JSON.stringify({R:document.getElementById("ovR").textContent,D:document.getElementById("ovD").textContent,N:document.getElementById("ovN").textContent,read:document.getElementById("ovhread").textContent})'));
+  ws.close();
+})().catch(e => { console.error('ERR', e); process.exit(1); });
