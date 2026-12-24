@@ -3,6 +3,12 @@
 import json
 from pathlib import Path
 
+_OVP = Path(__file__).resolve().parents[1] / "outputs" / "kp" / "overlap_all.json"
+try:
+    OVERLAP = json.loads(_OVP.read_text(encoding="utf-8")) if _OVP.exists() else {}
+except Exception:
+    OVERLAP = {}
+
 
 def _c(x):
     return "#1f7a4d" if (x or 0) >= 0.10 else ("#b4513c" if (x or 0) <= -0.10 else "#6b7480")
@@ -223,17 +229,23 @@ def findings(snap, t5, t4, t2, gp):
     st2 = (t2 or {}).get("stats", {})
     rows = [
         ("T1 全球利率与美元", "利率环境松紧 → A股风格偏向",
-         "3M（成长−红利）相关 +0.217；宽松档 成长 +17.1% vs 红利 +3.8%",
+         "3M（成长−红利）相关 +0.217（n=%s）→ 重叠校正：NW(3) t=%s、块自助 95%% CI [%s, %s]、%s/%s 相位同向（有效 n≈%s）；宽松档 成长 +17.1%% vs 红利 +3.8%%（顶档 n=%s：差值 NW t=%s、块自助 CI [%s, %s] 含 0）" % (
+             OVERLAP.get("T1",{}).get("n"), OVERLAP.get("T1",{}).get("nw_t"), OVERLAP.get("T1",{}).get("boot_lo"), OVERLAP.get("T1",{}).get("boot_hi"), OVERLAP.get("T1",{}).get("phase_agree"), OVERLAP.get("T1",{}).get("phase_n"), OVERLAP.get("T1",{}).get("n_eff"), OVERLAP.get("T1",{}).get("top_n"), OVERLAP.get("T1",{}).get("top_nw_t"), OVERLAP.get("T1",{}).get("top_boot_lo"), OVERLAP.get("T1",{}).get("top_boot_hi")),
          "配置层（allocation）· 进共振度"),
         ("T3 杠杆", "两融杠杆水位 → A股方向",
-         "12M IC +0.47（分数口径：分数 = −杠杆 z）；走前四分位 Q1 低杠杆 +12.8% / Q4 高杠杆 −3.6%（n=123）",
+         "12M IC +0.47（分数口径：分数 = −杠杆 z；n=%s）→ 重叠校正：NW(12) t=%s、块自助 95%% CI [%s, %s]、%s/%s 相位同向（有效 n≈%s）；走前四分位 Q1 低杠杆 +12.8%% / Q4 高杠杆 −3.6%%（n=123）" % (
+             OVERLAP.get("T3",{}).get("n"), OVERLAP.get("T3",{}).get("nw_t"), OVERLAP.get("T3",{}).get("boot_lo"), OVERLAP.get("T3",{}).get("boot_hi"), OVERLAP.get("T3",{}).get("phase_agree"), OVERLAP.get("T3",{}).get("phase_n"), OVERLAP.get("T3",{}).get("n_eff")),
          "方向票 · 唯一进共振度的 A股方向"),
         ("T5 商品天平（KP 三合一）", "三情绪均值极低 → 南华商品 60 日反弹",
-         "28 次信号：60 日 +4.3%%、胜率 68%%；IC −0.32；当前均值 %.1f → %s；分数=clip((50−均值)/50)，『做多信号』另设阈值（均值<20）" % (
+         "28 次信号（%s 对窗口重叠 → %s 个独立簇，%s 个满 60 日：簇均 +%s%%、%s/%s 胜）：60 日 +4.3%%、胜率 68%%；IC −0.32（n=%s）→ 重叠校正 NW(60) t=%s、块自助 95%% CI [%s, %s]、%s/%s 相位同向（有效 n≈%s）；当前均值 %.1f → %s；分数=clip((50−均值)/50)，『做多信号』另设阈值（均值<20）" % (
+             OVERLAP.get("T5",{}).get("signal_pairs"), OVERLAP.get("T5",{}).get("clusters"), OVERLAP.get("T5",{}).get("cluster_valid"), OVERLAP.get("T5",{}).get("cluster_mean"), int(round(OVERLAP.get("T5",{}).get("cluster_win",0)*OVERLAP.get("T5",{}).get("cluster_valid",0)/100)), OVERLAP.get("T5",{}).get("cluster_valid"),
+             OVERLAP.get("T5",{}).get("n"), OVERLAP.get("T5",{}).get("nw_t"), OVERLAP.get("T5",{}).get("boot_lo"), OVERLAP.get("T5",{}).get("boot_hi"), OVERLAP.get("T5",{}).get("phase_agree"), OVERLAP.get("T5",{}).get("phase_n"), OVERLAP.get("T5",{}).get("n_eff"),
              nw3.get("comp") or 0, "做多信号" if (t5 or {}).get("signal_now") else "无信号"),
          "商品看板 · 进共振度"),
         ("T4 资金面（ETF）", "ETF 净流入 → 中期资金方向",
-         "历史（条件结论：下跌+强流入）24M +10.2%%、胜率 74%%；当前 5 日净流入 %+.1f 亿（占市值 %.2f%%）" % (nw4.get("f5") or 0, nw4.get("norm") or 0),
+         "历史（条件结论：下跌+强流入，n=%s，满 24M 的 %s 个）24M +10.2%%、胜率 74%% → 重叠校正 NW(24) t=%s、块自助 95%% CI [%s, %s] → 不显著（有效 n≈%s）；当前 5 日净流入 %+.1f 亿（占市值 %.2f%%）" % (
+             OVERLAP.get("T4",{}).get("n"), OVERLAP.get("T4",{}).get("n_valid"), OVERLAP.get("T4",{}).get("nw_t"), OVERLAP.get("T4",{}).get("boot_lo"), OVERLAP.get("T4",{}).get("boot_hi"), OVERLAP.get("T4",{}).get("n_eff"),
+             nw4.get("f5") or 0, nw4.get("norm") or 0),
          "数据层 · 进共振度"),
         ("T2 估值闸门", "估值贵到极端 → 风险闸门",
          "走前 20 分位警戒：未来 12M %s、胜率 %s%%（n=%d）；未警戒 %s、胜率 %s%%（n=%d）；当前 %s。"
@@ -289,7 +301,6 @@ def issues(snap, gp, dcheck, t5):
     rows += [
         ("P2", "置信度规则与连续分数不匹配", "权重确实按置信度进 W⁺/W⁻（高1.0/中0.75/低0.5）；但置信度来自二值判定、对连续分未必合适 → 待校准"),
         ("P2", "T6 对账样本小", "outcomes 目前 15 条（BTC 7、GOLD 6、SPX 2）；强信号 9/9 主要来自 12-10~16 单边段；表内 83.3%/88.0%/80.4% 是 172 天盘口历史校准（n=90/117/92），与 outcomes 是两套样本"),
-        ("P2", "重叠样本：T2 已校正，其余天平未校正", "T3 的 12M IC（原文 t≈−5、有效样本约 10）、T1 的风格 3M、T4 的 24M、T5 的 60 日等证据也是滚动重叠收益，显著性被高估，未做 HAC / 块自助校正。详见 OPEN_ISSUES.md 第 4 条。"),
         ("P2", "单边线 0.833/0.667 沿用旧计数口径", "旧规则是 6 架里 5 架/4 架同向；现 R = max(W⁺,W⁻)/(W⁺+W⁻)（W = 置信度×分数）是加权占比，加权后不再等价 → 待重标定"),
     ]
     body = "".join('<tr><td><span class="tag %s">%s</span></td><td>%s</td><td>%s</td></tr>' % (

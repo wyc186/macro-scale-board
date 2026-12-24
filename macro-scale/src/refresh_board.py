@@ -27,7 +27,7 @@ HL = ROOT.parents[1] / "hyperliquid"
 
 STEPS = ["score_history.py", "export_series.py", "export_t1.py",
          "export_t1_bins.py", "export_t1_spx.py", "export_t3.py", "export_t5.py", "export_t4.py", "export_t2.py",
-         "export_t2_us.py", "export_t2_multi.py", "export_scores.py", "export_fresh.py", "export_hist_balances.py",
+         "export_t2_us.py", "export_t2_multi.py", "export_scores.py", "export_fresh.py", "export_hist_balances.py", "overlap_all.py",
          "data_check.py"]
 
 
@@ -74,6 +74,12 @@ def t5_card(t5):
     secsum = " ／ ".join("%s %+.1f%%" % (k, v) for k, v in sorted(seclist.items(), key=lambda x: -x[1]))
     sig = "做多信号" if t5.get("signal_now") else "无信号"
     scol = "#2f6b4f" if t5.get("signal_now") else "#8c959f"
+    _o5 = BB.OVERLAP.get("T5", {})
+    _ov5 = ""
+    if _o5:
+        _ov5 = (" <b>重叠校正：IC60 NW(60) t=%s、块自助 95%% CI [%s, %s]、%s/%s 相位同向（有效 n≈%s）；28 次信号有 %s 对窗口重叠 → %s 个独立簇（%s 个满 60 日：簇均 %s%%、%s 胜）。</b>"
+                % (_o5.get("nw_t"), _o5.get("boot_lo"), _o5.get("boot_hi"), _o5.get("phase_agree"), _o5.get("phase_n"), _o5.get("n_eff"),
+                   _o5.get("signal_pairs"), _o5.get("clusters"), _o5.get("cluster_valid"), _o5.get("cluster_mean"), _o5.get("cluster_win")))
     return ("""<div class="chead"><div><span class="code">T5</span>
 <span class="cname">商品天平（KP）· 情绪 / CTA / 宏观 三合一 ＋ 南华商品指数</span></div>
 <div class="cblock"><div class="clabel">均值（三合一）</div>
@@ -90,7 +96,7 @@ def t5_card(t5):
 <div class="sctitle">南华商品指数 ＋ 做多信号（绿点 = 均值首次跌破 20）</div><div class="chart"></div>
 <div class="cfoot"><span>三个 0–100 小图分开画｜南华商品指数（右轴）＋ 做多信号</span>
 <span class="src">点击放大</span></div>
-<div class="cnote"><b>推导（我们的检验，不改原数据）</b>：均值与未来 60 日南华收益 Spearman IC <b>%+.2f</b>（20 日 %+.2f）。
+<div class="cnote"><b>推导（我们的检验，不改原数据）</b>：均值与未来 60 日南华收益 Spearman IC <b>%+.2f</b>（20 日 %+.2f）。%s
 <b>做多信号</b>：均值首次跌破 20，共 %d 次；持有 60 日均值 <b>%s%%</b>、胜率 <b>%s%%</b>（持有 20 日 %s%%）。
 样本 %s（n=%d，2022 起）。<b>T5 商品天平：2026-12-18 起进共振度。</b></div>
 <div class="binbox"><div class="bintitle">做多信号记录（全部 %d 个绿点）</div>
@@ -121,7 +127,7 @@ def t5_card(t5):
 <th class="num">CTA仓位</th><th class="num">宏观情绪</th>
 <th class="num">南华指数</th></tr></thead><tbody>%s</tbody></table></div>
 </div>""") % (now["comp"], now["sent"], now["cta"], now["macro"], now["asof"][5:],
-            scol, scol, sig, now["comp"], t5["ic"]["60d"], t5["ic"]["20d"],
+            scol, scol, sig, now["comp"], t5["ic"]["60d"], t5["ic"]["20d"], _ov5,
             st.get("n", 0), st.get("ret20"), st.get("win60"), st.get("ret30"),
             t5["period"], t5["n"], len(t5.get("sig_rows", [])), sigrows, secsum, rows)
 # (order check: sent/cta/macro/comp swapped above)
@@ -177,6 +183,11 @@ def t4_card(t4):
 
 def t3_card(t3):
     now = t3["now"]; ic = t3["ic"]
+    _o3 = BB.OVERLAP.get("T3", {})
+    _ov3 = ""
+    if _o3:
+        _ov3 = ("<b>重叠校正：NW(12) t=%s、块自助 95%% CI [%s, %s]、%s/%s 相位同向（有效 n≈%s）。</b>"
+                % (_o3.get("nw_t"), _o3.get("boot_lo"), _o3.get("boot_hi"), _o3.get("phase_agree"), _o3.get("phase_n"), _o3.get("n_eff")))
     sc = now["score"]
     col = "#b4513c" if sc <= -0.10 else ("#1f7a4d" if sc >= 0.10 else "#3d4650")
     d1 = round(now["prev1"] - now["prev2"], 3) if now.get("prev1") is not None else None
@@ -214,7 +225,7 @@ def t3_card(t3):
 <div class="cfoot"><span>点是月度均值，线是日度｜右轴：融资余额（万亿）｜高杠杆 → 负分</span>
 <span class="src">点击放大</span></div>
 <div class="cnote">T3 = 0.8·水平 + 0.2·变化（连续 z，无阈值）。12M Spearman IC 沪深300 %+.2f，6M %+.2f。
-<b>显著性：12M 的 t 约 −5（重叠样本高估，有效样本约 10 个，需打折看）。</b>样本 %s，n=%d。</div>
+%s样本 %s，n=%d。</div>
 <div class="ctrl" style="margin-top:10px"><button class="wbtn">展开周度档位图</button></div>
 <div class="wbox" hidden><div class="wchart"></div>
 <div class="cfoot"><span>每周水平 z 所在档位（点）＋ 上证指数（右轴）｜Q1 低杠杆 → Q4 高杠杆</span></div></div>
@@ -228,7 +239,7 @@ def t3_card(t3):
         col, sc, ("空" if sc <= -0.34 else ("多" if sc >= 0.34 else "中性")),
         (t3.get("asof") or "—")[5:], now["prev1"], now["prev2"], dcol, d1 or 0, arrow,
         now["z_lvl"], now["z_chg"], now["ch20"],
-        ic["12M"], ic["6M"], t3["period"], t3["n"], t3["period"], rows, body)
+        ic["12M"], ic["6M"], _ov3, t3["period"], t3["n"], t3["period"], rows, body)
 
 
 def t1_card(snap, bins, spx, scores, asof=None):
