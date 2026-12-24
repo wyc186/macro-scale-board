@@ -175,10 +175,10 @@ def overview(snap, t5, t4, t2, gp, fresh):
         txt += " 没有逆势项。"
 
     head = ('<div class="ovhead"><span class="ovr">共振度 R <b id="ovR">%.2f</b></span>'
-            '<span class="ovr">方向 D <b id="ovD">%+d</b>（<span id="ovDlab">%s</span>）</span>'
+            '<span class="ovr">方向 D <b id="ovD">%s</b>（<span id="ovDlab">%s</span>）</span>'
             '<span class="ovr">N = <span id="ovN">%d</span> 架</span><span class="ovr">情景 <b id="ovScen">%s</b></span>'
             '<span class="ovnote">六架全部纳入加权（≠六架同向）· 左空右多 · 橙线＝单边线 R 0.833 · R=max(W⁺,W⁻)/(W⁺+W⁻)</span></div>'
-            % (R, D, "看空" if D == -1 else ("看多" if D == 1 else "无方向"),
+            % (R, ("+1" if D == 1 else ("-1" if D == -1 else "0")), "看空" if D == -1 else ("看多" if D == 1 else "无方向"),
                comp.get("N", 0) or 0, comp.get("scenario", "—")))
     left = ('<div class="ovcol ovleft" id="ovLeft"><div class="ovcap">空 W⁻ <b>%.2f</b></div>%s</div>'
             % (Wm, chips(neg, "neg")))
@@ -236,11 +236,15 @@ def findings(snap, t5, t4, t2, gp):
          "历史（条件结论：下跌+强流入）24M +10.2%%、胜率 74%%；当前 5 日净流入 %+.1f 亿（占市值 %.2f%%）" % (nw4.get("f5") or 0, nw4.get("norm") or 0),
          "数据层 · 进共振度"),
         ("T2 估值闸门", "估值贵到极端 → 风险闸门",
-         "走前 20 分位警戒：未来 12M %s、胜率 %s%%（n=%d）；未警戒 %s、胜率 %s%%（n=%d）；当前 %s（12M 为月度滚动、样本重叠，有效 n < 名义 n）" % (
-             st2.get("warn_12m"), st2.get("warn_win"), st2.get("n_warn") or 0,
-             st2.get("ok_12m"), st2.get("ok_win"), st2.get("n_ok") or 0,
-             "警戒" if nw5.get("warn") else "未警戒（档位 %s）" % nw5.get("bucket")),
+         "走前 20 分位警戒：未来 12M %s、胜率 %s%%（n=%d）；未警戒 %s、胜率 %s%%（n=%d）；当前 %s。"
+         "重叠校正：NW(12) t=%s、12月块自助 95%% CI [%s, %s]（p=%s）、%s/%s 相位同向；有效 n≈%s"
+         % (st2.get("warn_12m"), st2.get("warn_win"), st2.get("n_warn") or 0,
+            st2.get("ok_12m"), st2.get("ok_win"), st2.get("n_ok") or 0,
+            "警戒" if nw5.get("warn") else "未警戒（档位 %s）" % nw5.get("bucket"),
+            st2.get("nw_t"), st2.get("boot_lo"), st2.get("boot_hi"), st2.get("boot_p"),
+            st2.get("phase_agree"), st2.get("phase_n"), st2.get("n_eff")),
          "风险闸门 · 进共振度"),
+
         ("T6 全球定价（独立）", "盘口概率 → 全球资产方向（标普/黄金/BTC）",
          "独立预测：F4 = 盘口 p→标普日度点位（ret≈(p−0.5)×1.5%，287 日标定）；黄金/BTC/加密各自 p 给方向；"
          "自己的盘口（172 天盘口历史校准，n=90/117/92）：标普 83.3%、黄金 88.0%、BTC 80.4%（留一 71.4/57.7/86.1）；"
@@ -286,7 +290,6 @@ def issues(snap, gp, dcheck, t5):
         ("P2", "置信度规则与连续分数不匹配", "权重确实按置信度进 W⁺/W⁻（高1.0/中0.75/低0.5）；但置信度来自二值判定、对连续分未必合适 → 待校准"),
         ("P2", "T6 对账样本小", "outcomes 目前 15 条（BTC 7、GOLD 6、SPX 2）；强信号 9/9 主要来自 12-10~16 单边段；表内 83.3%/88.0%/80.4% 是 172 天盘口历史校准（n=90/117/92），与 outcomes 是两套样本"),
         ("P2", "单边线 0.833/0.667 沿用旧计数口径", "旧规则是 6 架里 5 架/4 架同向；现 R = max(W⁺,W⁻)/(W⁺+W⁻)（W = 置信度×分数）是加权占比，加权后不再等价 → 待重标定"),
-        ("P2", "T2 走前样本重叠", "T2 证据用月度滚动的未来 12M（警戒 n=20 / 未警戒 n=161），前后重叠 → 有效样本远小于名义 n，胜率易被高估"),
     ]
     body = "".join('<tr><td><span class="tag %s">%s</span></td><td>%s</td><td>%s</td></tr>' % (
         ("p0" if r[0] == "P0" else ("p1" if r[0] == "P1" else "p2")), r[0], r[1], r[2]) for r in rows)

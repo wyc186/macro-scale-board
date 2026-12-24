@@ -1,0 +1,1 @@
+{"period": "2010-12 ~ 2025-12", "n": 181, "n_warn": 20, "n_ok": 161, "warn_12m": -8.7, "ok_12m": 7.0, "warn_win": 30, "ok_win": 57, "diff": -15.7, "nw_lag12_t": -2.0, "nw_lag18_t": -1.92, "boot_ci": [-33.4, 4.9], "boot_p": 0.095, "phase_valid": 12, "phase_warn_lt_ok": 12, "annual_n": 16, "annual_warn": 2}

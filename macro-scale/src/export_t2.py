@@ -89,6 +89,37 @@ contrib = [{"d": t.strftime("%Y-%m-%d"), "div": round(float(r.d_div), 2),
             "rate": round(float(r.d_rate), 2), "all": round(float(r.d_all), 2)}
            for t, r in _m.iterrows()]
 
+# ---- 重叠样本校正（2026-12-24）----
+# 未来 12M 是月度滚动收益 → 相邻 12 个观测窗口重叠。补 3 个校正口径：
+#   NW(12): Newey-West HAC 的 warn 系数 t 值；phase: 12 个相位的不重叠子样本（隔 12 月抽 1 点）；
+#   boot: 12 月块自助法（2000 次，seed 固定）的差均 CI / p。
+_y = d.f12.values; _x = d.warn.astype(float).values
+_X = np.column_stack([np.ones(len(_x)), _x])
+_b = np.linalg.lstsq(_X, _y, rcond=None)[0]; _e = _y - _X @ _b
+_Xi = np.linalg.inv(_X.T @ _X)
+_S = (_X * _e[:, None]).T @ (_X * _e[:, None]) / len(_y)
+for _l in range(1, 13):
+    _W = (_X[_l:] * _e[_l:, None]).T @ (_X[:-_l] * _e[:-_l, None]) / len(_y)
+    _S = _S + (1 - _l / 13) * (_W + _W.T)
+_V = _Xi @ (len(_y) * _S) @ _Xi
+_nwt = float(_b[1] / np.sqrt(_V[1, 1]))
+_ph_ok = 0; _ph_n = 0
+for _off in range(12):
+    _s = d.iloc[_off::12]
+    if _s.warn.any() and (~_s.warn).any():
+        _ph_n += 1
+        if _s[_s.warn].f12.mean() < _s[~_s.warn].f12.mean(): _ph_ok += 1
+_rng = np.random.default_rng(20261224); _bd = []
+for _i in range(2000):
+    _ix = []
+    while len(_ix) < len(d):
+        _st = _rng.integers(0, len(d)); _ix.extend(range(_st, _st + 12))
+    _sd = d.iloc[np.array(_ix[:len(d)]) % len(d)]
+    if _sd.warn.any() and (~_sd.warn).any():
+        _bd.append(_sd[_sd.warn].f12.mean() - _sd[~_sd.warn].f12.mean())
+_bd = np.array(_bd); _lo, _hi = np.percentile(_bd, [2.5, 97.5])
+_bp = 2 * min((_bd >= 0).mean(), (_bd <= 0).mean())
+
 asof = min(dy.index[-1], cn10.dropna().index[-1])
 out = {"series": series, "grid": grid, "contrib": contrib, "asof": asof.strftime("%Y-%m-%d"),
        "now": {"dev": round(float(cur.dev), 3), "thr": round(float(cur.thr), 3),
@@ -101,7 +132,10 @@ out = {"series": series, "grid": grid, "contrib": contrib, "asof": asof.strftime
                  "ok_12m": round(float(nw.f12.mean()), 1) if len(nw) else None,
                  "warn_win": int(round((w.f12 > 0).mean() * 100)) if len(w) else None,
                  "ok_win": int(round((nw.f12 > 0).mean() * 100)) if len(nw) else None,
-                 "period": "%s ~ %s" % (d.index[0].strftime("%Y-%m"), d.index[-1].strftime("%Y-%m"))}}
+                 "period": "%s ~ %s" % (d.index[0].strftime("%Y-%m"), d.index[-1].strftime("%Y-%m")),
+                 "nw_t": round(_nwt, 2), "boot_lo": round(float(_lo), 1), "boot_hi": round(float(_hi), 1),
+                 "boot_p": round(float(_bp), 3), "phase_agree": _ph_ok, "phase_n": _ph_n,
+                 "n_eff": int(round(len(d) / 12))}}
 
 (KP / "t2.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
 print("当前 偏离 %+.2f  档位 %s  边界 %.2f/%.2f  警戒线 %+.2f" % (

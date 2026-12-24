@@ -397,11 +397,14 @@ def t2_card(snap, t2):
 <div class="cfoot"><span>红点 = 偏低档｜灰 = 中｜绿 = 偏高｜红线 = 走前20分位警戒线｜右轴：沪深300</span>
 <span class="src">点击放大</span></div>
 <div class="cnote">走前检验（%s）：触发 %d 个月 → 未来 12 个月 %s%%、胜率 %d%%；
-未触发 %d 个月 → %+0.1f%%、胜率 %d%%。触发集中在 2015 与 2017–18 两段，共 2 次事件。</div>
+未触发 %d 个月 → %+0.1f%%、胜率 %d%%。触发集中在 2015 与 2017–18 两段，共 2 次事件。
+重叠校正：NW(12) t=%s；12月块自助 95%% CI [%s, %s]；%s/%s 相位同向；有效 n≈%s。</div>
 </div>""") % (gcol, gate, now["dev"], (t2.get("asof") or "—")[5:], now["bucket"], now["past6"], "涨" if now["up6"] else "跌",
             now["spread"], now["median"], now["dev"], now["thr"],
             st["period"], st["n_warn"], st["warn_12m"], st["warn_win"],
-            st["n_ok"], st["ok_12m"], st["ok_win"])
+            st["n_ok"], st["ok_12m"], st["ok_win"],
+            st.get("nw_t"), st.get("boot_lo"), st.get("boot_hi"),
+            st.get("phase_agree"), st.get("phase_n"), st.get("n_eff"))
 
 
 def t6_card(gp, outs, fc=None):
