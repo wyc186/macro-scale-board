@@ -243,7 +243,7 @@ def findings(snap, t5, t4, t2, gp):
              nw3.get("comp") or 0, "做多信号" if (t5 or {}).get("signal_now") else "无信号"),
          "商品看板 · 进共振度"),
         ("T4 资金面（ETF）", "ETF 净流入 → 中期资金方向",
-         "历史（条件结论：下跌+强流入，n=%s，满 24M 的 %s 个）24M +10.2%%、胜率 74%%；重叠校正（参考，观察期）：NW(24) t=%s、块自助 95%% CI [%s, %s]、有效 n≈%s —— 参考（观察期），暂不据此降级；当前 5 日净流入 %+.1f 亿（占市值 %.2f%%）" % (
+         "历史（条件结论：下跌+强流入，n=%s，满 24M 的 %s 个）24M +10.2%%、胜率 74%%；重叠校正（参考，观察期）：NW(24) t=%s、块自助 95%% CI [%s, %s]、有效 n≈%s —— 暂不据此降级；当前 5 日净流入 %+.1f 亿（占市值 %.2f%%）" % (
              OVERLAP.get("T4",{}).get("n"), OVERLAP.get("T4",{}).get("n_valid"), OVERLAP.get("T4",{}).get("nw_t"), OVERLAP.get("T4",{}).get("boot_lo"), OVERLAP.get("T4",{}).get("boot_hi"), OVERLAP.get("T4",{}).get("n_eff"),
              nw4.get("f5") or 0, nw4.get("norm") or 0),
          "数据层 · 进共振度"),
