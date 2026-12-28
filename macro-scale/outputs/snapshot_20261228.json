@@ -8,13 +8,13 @@
       "subs": [
         {
           "name": "中国10Y",
-          "value": 1.5497,
-          "pct": 1.16,
+          "value": 1.5456,
+          "pct": 1.0,
           "n": 1250,
-          "score": 0.379,
+          "score": 0.385,
           "weight": 0.2,
           "rule": "水平z取负：利率越低分越高（连续，不截断到 ±1 档）",
-          "last_date": "2026-12-25",
+          "last_date": "2026-12-28",
           "note": "稳健 z（750日均值/MAD），截断 ±1；分位仅作参考",
           "forced_ok": false
         },
@@ -67,11 +67,11 @@
           "forced_ok": true
         }
       ],
-      "score": -0.124,
+      "score": -0.123,
       "direction": 0,
       "confidence": "低",
       "layer": "allocation",
-      "style_tilt": -0.124,
+      "style_tilt": -0.123,
       "style": "不表态",
       "regime": "中性",
       "base": {
@@ -94,13 +94,13 @@
           {
             "name": "下次FOMC隐含加息>=+25bp",
             "hold": false,
-            "value": 22.4
+            "value": 22.1
           }
         ],
         "n_hold": 2,
         "rebuild": false
       },
-      "last_date": "2026-12-25"
+      "last_date": "2026-12-28"
     },
     {
       "id": "T3",
@@ -154,25 +154,25 @@
       "subs": [
         {
           "name": "商品情绪",
-          "value": 22.3,
+          "value": 30.4,
           "pct": null,
-          "n": 1207,
+          "n": 1208,
           "score": 0.0,
           "weight": 0.3333333333333333,
           "rule": "均值的一部分",
-          "last_date": "2026-12-25",
+          "last_date": "2026-12-28",
           "note": null,
           "forced_ok": true
         },
         {
           "name": "CTA仓位模拟",
-          "value": 15.2,
+          "value": 12.6,
           "pct": null,
-          "n": 1207,
+          "n": 1208,
           "score": 0.0,
           "weight": 0.3333333333333333,
           "rule": "均值的一部分",
-          "last_date": "2026-12-25",
+          "last_date": "2026-12-28",
           "note": null,
           "forced_ok": true
         },
@@ -180,21 +180,21 @@
           "name": "宏观情绪",
           "value": 8.5,
           "pct": null,
-          "n": 1207,
+          "n": 1208,
           "score": 0.0,
           "weight": 0.3333333333333333,
           "rule": "均值的一部分",
-          "last_date": "2026-12-25",
+          "last_date": "2026-12-28",
           "note": null,
           "forced_ok": true
         }
       ],
-      "score": 0.693,
+      "score": 0.657,
       "direction": 1,
       "confidence": "中",
       "layer": "direction",
-      "mean": 15.3,
-      "last_date": "2026-12-25"
+      "mean": 17.2,
+      "last_date": "2026-12-28"
     },
     {
       "id": "T4",
@@ -250,36 +250,36 @@
         {
           "name": "ERP",
           "value": 6.35,
-          "pct": 50.833333333333336,
+          "pct": 52.5,
           "n": 60,
           "score": 0,
           "weight": 0.45,
           "rule": "P>=80 +1 / P<=20 -1",
-          "last_date": "2026-12-25",
+          "last_date": "2026-12-28",
           "note": "1/PE-10Y，单位 pp",
           "forced_ok": false
         },
         {
           "name": "全A中位PB十年分位",
-          "value": 2.2,
-          "pct": 14.772727272727273,
+          "value": 2.19,
+          "pct": 14.204545454545455,
           "n": 264,
           "score": 1,
           "weight": 0.25,
           "rule": "<=20 +1 / >=80 -1",
-          "last_date": "2026-12-25",
+          "last_date": "2026-12-28",
           "note": "单位 %",
           "forced_ok": false
         },
         {
           "name": "隐含EPS同比",
-          "value": -11.18,
+          "value": -11.24,
           "pct": null,
           "n": 249,
           "score": -1,
           "weight": 0.3,
           "rule": ">=+8% +1 / <=-2% -1",
-          "last_date": "2026-12-25",
+          "last_date": "2026-12-28",
           "note": "单位 %",
           "forced_ok": true
         }
@@ -287,16 +287,16 @@
       "score": -0.05,
       "direction": 0,
       "confidence": "低",
-      "last_date": "2026-12-25"
+      "last_date": "2026-12-28"
     }
   ],
   "composite": {
-    "R": 0.594,
+    "R": 0.656,
     "D": -1,
     "N": 6,
-    "Wp": 0.62,
-    "Wm": 0.906,
-    "S": -0.286,
+    "Wp": 0.593,
+    "Wm": 1.133,
+    "S": -0.54,
     "scenario": "高冲突"
   },
   "validation": {
@@ -338,7 +338,7 @@
     "date": "2026-12-28",
     "panel_last": "2026-12-08",
     "panel_age_days": 20,
-    "score": -0.601,
+    "score": -0.904,
     "direction": -1,
     "confidence": "中",
     "missing": [
@@ -351,8 +351,8 @@
     "subs": [
       {
         "name": "加密风险偏好(BTC/ETH/SOL)",
-        "value": 0.188,
-        "score": -0.623,
+        "value": 0.027,
+        "score": -0.945,
         "weight": 0.45
       },
       {
@@ -363,8 +363,8 @@
       },
       {
         "name": "黄金定价(GOLD,正向)",
-        "value": 0.225,
-        "score": -0.55,
+        "value": 0.095,
+        "score": -0.81,
         "weight": 0.2
       }
     ],
@@ -372,7 +372,7 @@
   },
   "divergence": {
     "date": "2026-12-08",
-    "btc_p": 0.165,
+    "btc_p": 0.027,
     "spx_p": null,
     "btc_minus_spx": null,
     "state": "缺少盘口：SPX → 不算背离"
@@ -383,25 +383,25 @@
     "dist": {
       "50+ bps decrease": 0.0055,
       "25 bps decrease": 0.0035,
-      "No change": 0.095,
-      "25 bps increase": 0.895,
-      "50+ bps increase": 0.007
+      "No change": 0.105,
+      "25 bps increase": 0.885,
+      "50+ bps increase": 0.0065
     },
-    "expected_bp": 22.4,
-    "vol24": 1515185.18702
+    "expected_bp": 22.1,
+    "vol24": 1890513.040995
   },
   "quadrant": {
     "odds": {
-      "GOLD": 0.225,
-      "BTC": 0.165
+      "GOLD": 0.095,
+      "BTC": 0.027
     },
     "windows": {
       "GOLD": {
-        "hours_to_resolve": 19.5,
+        "hours_to_resolve": 10.0,
         "in_window": false
       },
       "BTC": {
-        "hours_to_resolve": 14.5,
+        "hours_to_resolve": 5.0,
         "in_window": false
       }
     },
