@@ -8,13 +8,13 @@
       "subs": [
         {
           "name": "中国10Y",
-          "value": 1.5211,
-          "pct": 0.68,
+          "value": 1.5367,
+          "pct": 0.84,
           "n": 1250,
-          "score": 0.421,
+          "score": 0.398,
           "weight": 0.2,
           "rule": "水平z取负：利率越低分越高（连续，不截断到 ±1 档）",
-          "last_date": "2026-12-23",
+          "last_date": "2026-12-24",
           "note": "稳健 z（750日均值/MAD），截断 ±1；分位仅作参考",
           "forced_ok": false
         },
@@ -67,11 +67,11 @@
           "forced_ok": true
         }
       ],
-      "score": -0.266,
+      "score": -0.27,
       "direction": 0,
       "confidence": "低",
       "layer": "allocation",
-      "style_tilt": -0.266,
+      "style_tilt": -0.27,
       "style": "不表态",
       "regime": "紧缩",
       "base": {
@@ -94,13 +94,13 @@
           {
             "name": "下次FOMC隐含加息>=+25bp",
             "hold": false,
-            "value": 22.0
+            "value": 22.1
           }
         ],
         "n_hold": 2,
         "rebuild": false
       },
-      "last_date": "2026-12-23"
+      "last_date": "2026-12-24"
     },
     {
       "id": "T3",
@@ -249,37 +249,37 @@
       "subs": [
         {
           "name": "ERP",
-          "value": 6.37,
+          "value": 6.36,
           "pct": 52.5,
           "n": 60,
           "score": 0,
           "weight": 0.45,
           "rule": "P>=80 +1 / P<=20 -1",
-          "last_date": "2026-12-23",
+          "last_date": "2026-12-24",
           "note": "1/PE-10Y，单位 pp",
           "forced_ok": false
         },
         {
           "name": "全A中位PB十年分位",
-          "value": 2.25,
-          "pct": 17.803030303030305,
+          "value": 2.26,
+          "pct": 18.560606060606062,
           "n": 264,
           "score": 1,
           "weight": 0.25,
           "rule": "<=20 +1 / >=80 -1",
-          "last_date": "2026-12-23",
+          "last_date": "2026-12-24",
           "note": "单位 %",
           "forced_ok": false
         },
         {
           "name": "隐含EPS同比",
-          "value": -10.71,
+          "value": -10.57,
           "pct": null,
           "n": 249,
           "score": -1,
           "weight": 0.3,
           "rule": ">=+8% +1 / <=-2% -1",
-          "last_date": "2026-12-23",
+          "last_date": "2026-12-24",
           "note": "单位 %",
           "forced_ok": true
         }
@@ -287,16 +287,16 @@
       "score": -0.05,
       "direction": 0,
       "confidence": "低",
-      "last_date": "2026-12-23"
+      "last_date": "2026-12-24"
     }
   ],
   "composite": {
-    "R": 0.502,
-    "D": 0,
+    "R": 0.664,
+    "D": 1,
     "N": 6,
-    "Wp": 0.553,
-    "Wm": 0.557,
-    "S": -0.004,
+    "Wp": 1.105,
+    "Wm": 0.559,
+    "S": 0.546,
     "scenario": "高冲突"
   },
   "validation": {
@@ -338,9 +338,9 @@
     "date": "2026-12-24",
     "panel_last": "2026-12-08",
     "panel_age_days": 16,
-    "score": 0.072,
-    "direction": 0,
-    "confidence": "低",
+    "score": 0.784,
+    "direction": 1,
+    "confidence": "中",
     "missing": [
       "SPX"
     ],
@@ -351,8 +351,8 @@
     "subs": [
       {
         "name": "加密风险偏好(BTC/ETH/SOL)",
-        "value": 0.645,
-        "score": 0.29,
+        "value": 0.955,
+        "score": 0.91,
         "weight": 0.45
       },
       {
@@ -363,8 +363,8 @@
       },
       {
         "name": "黄金定价(GOLD,正向)",
-        "value": 0.29,
-        "score": -0.42,
+        "value": 0.75,
+        "score": 0.5,
         "weight": 0.2
       }
     ],
@@ -372,7 +372,7 @@
   },
   "divergence": {
     "date": "2026-12-08",
-    "btc_p": 0.6,
+    "btc_p": 0.9595,
     "spx_p": null,
     "btc_minus_spx": null,
     "state": "缺少盘口：SPX → 不算背离"
@@ -385,23 +385,23 @@
       "25 bps decrease": 0.0035,
       "No change": 0.115,
       "25 bps increase": 0.875,
-      "50+ bps increase": 0.0085
+      "50+ bps increase": 0.01
     },
-    "expected_bp": 22.0,
-    "vol24": 1330698.360807
+    "expected_bp": 22.1,
+    "vol24": 1405703.298438
   },
   "quadrant": {
     "odds": {
-      "GOLD": 0.29,
-      "BTC": 0.6
+      "GOLD": 0.75,
+      "BTC": 0.96
     },
     "windows": {
       "GOLD": {
-        "hours_to_resolve": 20.5,
+        "hours_to_resolve": 6.7,
         "in_window": false
       },
       "BTC": {
-        "hours_to_resolve": 15.5,
+        "hours_to_resolve": 5.0,
         "in_window": false
       }
     },

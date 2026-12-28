@@ -53,12 +53,54 @@ def fetch_bonds():
     return out
 
 
-def fetch_dxy():
-    df = with_retry(lambda: ak.index_global_hist_em(symbol="美元指数"))
-    df["日期"] = pd.to_datetime(df["日期"])
-    s = df.set_index("日期")["最新价"].astype(float).sort_index()
+def fetch_dxy_http():
+    """东财 push2his 的 https 经常连不上；同一接口走 http 可以通（2026-12-28 实测）。"""
+    url = "http://push2his.eastmoney.com/api/qt/stock/kline/get"
+    params = {"secid": "100.UDI", "klt": "101", "fqt": "1", "lmt": "50000",
+              "end": "20500000", "iscca": "1",
+              "fields1": "f1,f2,f3,f4,f5,f6,f7,f8",
+              "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61,f62,f63,f64",
+              "ut": "f057cbcbce2a86e2866ab8877db1d059", "forcect": "1"}
+    j = None
+    for i in range(10):
+        try:
+            r = requests.get(url, params=params, timeout=30)
+            if r.status_code == 200 and r.text.strip().startswith("{"):
+                j = r.json()
+                break
+        except Exception:
+            pass
+        time.sleep(4)
+    if j is None:
+        raise RuntimeError("dxy http fallback failed after 10 tries")
+    df = pd.DataFrame([x.split(",") for x in j["data"]["klines"]])
+    df["日期"] = pd.to_datetime(df[0])
+    s = pd.Series(pd.to_numeric(df[2]).values, index=df["日期"]).sort_index()
     s = s[~s.index.duplicated(keep="last")]
     write_cache("dxy", s.to_frame("dxy"))
+    return s
+
+
+def fetch_dxy():
+    try:
+        df = with_retry(lambda: ak.index_global_hist_em(symbol="美元指数"))
+        df["日期"] = pd.to_datetime(df["日期"])
+        s = df.set_index("日期")["最新价"].astype(float).sort_index()
+        s = s[~s.index.duplicated(keep="last")]
+        write_cache("dxy", s.to_frame("dxy"))
+        return s
+    except Exception as e:
+        print("[WARN] dxy akshare 失败（%s）→ 改走东财 http" % str(e)[:80], flush=True)
+        return fetch_dxy_http()
+
+
+def fetch_ccpi():
+    """南华/商品价格指数（周频）。之前没人每天拉 → 停在 12-10 被 data_check 报警。"""
+    df = ak.macro_china_commodity_price_index()
+    df["日期"] = pd.to_datetime(df["日期"])
+    s = df.set_index("日期")["最新值"].astype(float).sort_index()
+    s = s[~s.index.duplicated(keep="last")]
+    s.to_pickle(RAW / "ccpi.pkl")
     return s
 
 
@@ -386,6 +428,7 @@ FAILED = []
 def _run(c):
     if c == "bonds": print(fetch_bonds().tail(2))
     elif c == "dxy": print(fetch_dxy().tail(2))
+    elif c == "ccpi": print(fetch_ccpi().tail(2))
     elif c == "margin": print(fetch_margin().tail(2))
     elif c == "futures": print(fetch_futures().tail(2).iloc[:, :3])
     elif c == "index": print(fetch_index().tail(2).iloc[:, :3])
@@ -410,7 +453,7 @@ def _run(c):
 if __name__ == "__main__":
     cmds = sys.argv[1:] or ["all"]
     if "all" in cmds:
-        cmds = ["bonds", "dxy", "margin", "futures", "index", "pe", "width", "macro", "etf"]
+        cmds = ["bonds", "dxy", "margin", "futures", "index", "pe", "width", "macro", "ccpi", "etf"]
     for c in cmds:
         print(f"== {c} ==", flush=True)
         try:
