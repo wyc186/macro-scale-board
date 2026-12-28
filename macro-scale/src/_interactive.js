@@ -474,6 +474,7 @@ function initOvHist(){
   const charts = document.getElementById('ovhcharts');
   const slider = document.getElementById('ovhslider');
   const read = document.getElementById('ovhread');
+  let ov1000Set = null;
   const W = 640, HH = 170, L = 8, R = 70, T = 12, B = 18;
   const conf = [{k: 'sh', c: '#1f4e5f', l: '上证指数'}, {k: 'spx', c: '#8b5e34', l: '标普500'}];
   function fmt(v){ return Math.round(v).toLocaleString('en-US'); }
@@ -529,6 +530,7 @@ function initOvHist(){
     var _dd = Math.round((new Date(H.d[n-1]) - new Date(H.d[i])) / 86400000);
     var _rel = (i === n-1) ? '（最新）' : ('（' + _dd + ' 天前）');
     read.textContent = H.d[i] + _rel + '  上证 ' + fmt(H.sh[i]) + '  ｜  标普 ' + fmt(H.spx[i]);
+    if (typeof ov1000Set === 'function') ov1000Set(i);
   }
   slider.max = n - 1; slider.value = n - 1;
   try { var _q = new URLSearchParams(location.search).get('d');
@@ -731,7 +733,71 @@ function initOvHist(){
   if (up6) up6(_i0);
   if (typeof upAll === 'function') upAll(_i0);
   drawThumb(_i0);
+  function buildOv1000(){
+    var host = document.getElementById('ov1000');
+    if (!host || !H.S || !H.zz1000) return;
+    var zz = H.zz1000, ss = H.S;
+    var start = -1;
+    for (var i=0;i<n;i++){ if (zz[i] !== null && zz[i] !== undefined && isFinite(zz[i])) { start = i; break; } }
+    if (start < 0) return;
+    var W=1000, HH=260, L=50, R=66, T=14, B=24;
+    var A=0, zlo=Infinity, zhi=-Infinity;
+    for (var i=start;i<n;i++){
+      if (ss[i] !== null && ss[i] !== undefined && isFinite(ss[i])) A = Math.max(A, Math.abs(ss[i]));
+      if (zz[i] !== null && zz[i] !== undefined && isFinite(zz[i])) { if (zz[i]<zlo) zlo=zz[i]; if (zz[i]>zhi) zhi=zz[i]; }
+    }
+    if (!(A>0)) A=1;
+    var X = function(j){ return L + (j-start)/(n-1-start)*(W-L-R); };
+    var YS = function(v){ return T + (1-(v+A)/(2*A))*(HH-T-B); };
+    var YZ = function(v){ return T + (1-(v-zlo)/(zhi-zlo))*(HH-T-B); };
+    function pathof(vals, yf){
+      var d='', pen=false;
+      for (var i=start;i<n;i++){
+        var v=vals[i];
+        if (v===null || v===undefined || !isFinite(v)){ pen=false; continue; }
+        d += (pen?'L':'M') + X(i).toFixed(1) + ' ' + yf(v).toFixed(1) + ' ';
+        pen=true;
+      }
+      return d;
+    }
+    var svg = '<svg class="ovc1000svg" viewBox="0 0 '+W+' '+HH+'" preserveAspectRatio="none">' +
+      '<line x1="'+L+'" y1="'+YS(A)+'" x2="'+(W-R)+'" y2="'+YS(A)+'" stroke="#eef1f3"/>' +
+      '<line x1="'+L+'" y1="'+YS(0)+'" x2="'+(W-R)+'" y2="'+YS(0)+'" stroke="#c3ccd3" stroke-dasharray="3 3"/>' +
+      '<line x1="'+L+'" y1="'+YS(-A)+'" x2="'+(W-R)+'" y2="'+YS(-A)+'" stroke="#eef1f3"/>' +
+      '<path d="'+pathof(zz,YZ)+'" fill="none" stroke="#b4513c" stroke-width="1.1" opacity="0.82"/>' +
+      '<path d="'+pathof(ss,YS)+'" fill="none" stroke="#1f4e5f" stroke-width="1.3"/>' +
+      '<text x="'+(W-R+6)+'" y="'+(YZ(zhi)+4)+'" fill="#b4513c" font-size="12">'+Math.round(zhi).toLocaleString('en-US')+'</text>' +
+      '<text x="'+(W-R+6)+'" y="'+(YZ(zlo)+4)+'" fill="#b4513c" font-size="12">'+Math.round(zlo).toLocaleString('en-US')+'</text>' +
+      '<text x="'+(L-6)+'" y="'+(YS(A)+4)+'" fill="#1f4e5f" font-size="12" text-anchor="end">'+('+'+A.toFixed(2))+'</text>' +
+      '<text x="'+(L-6)+'" y="'+(YS(-A)+4)+'" fill="#1f4e5f" font-size="12" text-anchor="end">'+('−'+A.toFixed(2))+'</text>' +
+      '<line class="ov1000line" x1="-10" y1="'+T+'" x2="-10" y2="'+(HH-B)+'" stroke="#b4513c" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<circle class="ov1000dotS" cx="-10" cy="-10" r="4" fill="#1f4e5f" stroke="#fff" stroke-width="1.5"/>' +
+      '<circle class="ov1000dotZ" cx="-10" cy="-10" r="4" fill="#b4513c" stroke="#fff" stroke-width="1.5"/>' +
+      '</svg>';
+    host.innerHTML = '<div class="ovc1000head"><b>总天平值 × 中证1000</b>　日度 · 2018-01 起</div>' +
+      '<div class="ovc1000legend"><span><i style="background:#1f4e5f"></i>总天平值 S = W⁺ − W⁻（左轴，正=偏多）</span>' +
+      '<span><i style="background:#b4513c"></i>中证1000 收盘（右轴）</span></div>' + svg +
+      '<div class="ov1000read" id="ov1000read"></div>';
+    ov1000Set = function(i){
+      var ln=host.querySelector('.ov1000line'), ds=host.querySelector('.ov1000dotS'), dz=host.querySelector('.ov1000dotZ');
+      var rd=document.getElementById('ov1000read');
+      if (i < start || zz[i]===null || zz[i]===undefined || ss[i]===null || ss[i]===undefined || !isFinite(zz[i]) || !isFinite(ss[i])){
+        if (ln){ ln.setAttribute('x1',-10); ln.setAttribute('x2',-10); }
+        if (ds) ds.setAttribute('cx',-10); if (dz) dz.setAttribute('cx',-10);
+        if (rd) rd.textContent = H.d[i] + '：无中证1000数据（该指数数据自 2018-01-02 起）';
+        return;
+      }
+      var x=X(i);
+      if (ln){ ln.setAttribute('x1',x); ln.setAttribute('x2',x); }
+      if (ds){ ds.setAttribute('cx',x); ds.setAttribute('cy',YS(ss[i])); }
+      if (dz){ dz.setAttribute('cx',x); dz.setAttribute('cy',YZ(zz[i])); }
+      if (rd) rd.textContent = H.d[i] + '　总天平值 S ' + (ss[i]>=0?'+':'') + (+ss[i]).toFixed(2) + '　｜　中证1000 ' + Math.round(zz[i]).toLocaleString('en-US');
+    };
+    ov1000Set(+slider.value);
+  }
+
   if (typeof buildHeat === 'function') buildHeat();
+  try { buildOv1000(); } catch (e) {}
 }
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -1,0 +1,21 @@
+const http = require('http');
+const get = (u) => new Promise((res, rej) => http.get(u, r => { let s=''; r.on('data', d=>s+=d); r.on('end', ()=>res(s)); }).on('error', rej));
+(async () => {
+  const list = JSON.parse(await get('http://127.0.0.1:9333/json/list'));
+  const pg = list.find(x => x.type === 'page');
+  const ws = new WebSocket(pg.webSocketDebuggerUrl);
+  let id=0; const pend=new Map();
+  const call=(method,params={})=>new Promise(r=>{const i=++id; pending_i=i; pend.set(i,r); ws.send(JSON.stringify({id:i,method,params}));});
+  ws.onmessage=(ev)=>{const m=JSON.parse(ev.data); if(m.id&&pend.has(m.id)){pend.get(m.id)(m); pend.delete(m.id);} else if(m.method==='Runtime.exceptionThrown'){const d=m.params.exceptionDetails; console.log('EXC', d.lineNumber, (d.exception&&d.exception.description||'').slice(0,300));}};
+  await new Promise(r=>ws.onopen=r);
+  await call('Runtime.enable'); await call('Page.enable');
+  const ex=async(expr)=>{const r=await call('Runtime.evaluate',{expression:expr,returnByValue:true}); if(r.result&&r.result.exceptionDetails) return 'EXC '+JSON.stringify(r.result.exceptionDetails).slice(0,300); return r.result&&r.result.result?r.result.result.value:JSON.stringify(r).slice(0,200);};
+  console.log('init', await ex("JSON.stringify({svg:!!document.querySelector('.ovc1000svg'),paths:document.querySelectorAll('#ov1000 path').length,read:(document.getElementById('ov1000read')||{}).textContent})"));
+  console.log('set2018', await ex("(()=>{const s=document.getElementById('ovhslider'); const i=window.__OVHIST__.d.indexOf('2018-01-02'); s.value=i; s.dispatchEvent(new Event('input',{bubbles:true})); return i})()"));
+  await new Promise(r=>setTimeout(r,700));
+  console.log('after', await ex("JSON.stringify({read:(document.getElementById('ov1000read')||{}).textContent, R:document.getElementById('ovR').textContent})"));
+  console.log('last', await ex("(()=>{const s=document.getElementById('ovhslider'); s.value=+s.max; s.dispatchEvent(new Event('input',{bubbles:true})); return s.value})()"));
+  await new Promise(r=>setTimeout(r,700));
+  console.log('lastread', await ex("document.getElementById('ov1000read').textContent"));
+  ws.close();
+})().catch(e=>{console.error('ERR',e); process.exit(1);});

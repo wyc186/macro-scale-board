@@ -145,7 +145,7 @@ def main():
             b = by.get(k) or (gp if k == "T6" else {})
             if b.get("score") is not None:
                 out[k][-1] = float(b["score"])
-        R, D, SC = [], [], []
+        R, D, SC, SV = [], [], [], []
         for i in range(len(dates)):
             Wp = Wm = 0.0; nv = 0
             for j, k in enumerate(keys):
@@ -155,18 +155,19 @@ def main():
                 if v > 0: Wp += w * v
                 else: Wm += w * (-v)
             if Wp + Wm == 0:
-                R.append(0.5); D.append(0); SC.append("NO_SIGNAL"); continue
+                R.append(0.5); D.append(0); SC.append("NO_SIGNAL"); SV.append(0.0); continue
             r = max(Wp, Wm) / (Wp + Wm); sv = Wp - Wm
             d = 1 if sv >= 0.10 else (-1 if sv <= -0.10 else 0)
             if nv < 3: scn = "LOW_COVERAGE"
             elif r >= 0.833: scn = "单边·风险端" if d == 1 else "单边·避险端"
             elif r >= 0.667: scn = "偏单边"
             else: scn = "高冲突"
-            R.append(round(r, 3)); D.append(d); SC.append(scn)
+            R.append(round(r, 3)); D.append(d); SC.append(scn); SV.append(round(sv, 3))
         comp = sn.get("composite") or {}
         if comp.get("R") is not None:
             R[-1] = comp["R"]; D[-1] = comp["D"]; SC[-1] = comp["scenario"]
-        _hist_extra = {"R": R, "D": D, "scen": SC, "w": wts}
+        if comp.get("S") is not None: SV[-1] = comp["S"]
+        _hist_extra = {"R": R, "D": D, "scen": SC, "S": SV, "w": wts}
     except Exception as e:
         print("hist R ERR", str(e)[:100]); _hist_extra = {}
 

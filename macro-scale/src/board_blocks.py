@@ -216,7 +216,8 @@ def overview(snap, t5, t4, t2, gp, fresh):
             '<div class="ovthumbsub"><div class="ovhcap">标普 · 当时区间（±250 交易日）</div>'
             '<svg id="ovthumbsvg2" preserveAspectRatio="none"></svg></div></div>'
             '<div id="ovbal6"></div></div>'
-            '<div id="ovheat"></div></div>')
+            '<div id="ovheat"></div>'
+            '<div id="ov1000"></div></div>')
     return (head + '<div class="ovrow">' + left + mid + right + '</div>'
             + '<p class="ovread" id="ovsum">' + txt + '</p>' + hist)
 

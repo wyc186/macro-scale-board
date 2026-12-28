@@ -680,9 +680,16 @@ def main():
                  "spx": [round(float(v), 2) for v in _df["spx"]]}
         _hb = json.loads((KP / "hist_balances.json").read_text(encoding="utf-8"))
         _pos = {x: i for i, x in enumerate(_hb["d"])}
-        for _k in ["T1", "T2", "T3", "T4", "T5", "T6", "R", "D", "scen"]:
+        for _k in ["T1", "T2", "T3", "T4", "T5", "T6", "R", "D", "scen", "S"]:
             _hist[_k] = [_hb[_k][_pos[x]] if x in _pos else None for x in _hist["d"]]
         _hist["w"] = _hb.get("w", [0.5, 0.5, 0.5, 0.5, 0.5, 0.5])
+        try:
+            _zz = pd.read_pickle(ROOT / "data" / "raw" / "index" / "sh000852.pkl")["close"]
+            _zz.index = pd.to_datetime(_zz.index)
+            _zzd = {x.strftime("%Y-%m-%d"): round(float(v), 1) for x, v in _zz.items()}
+            _hist["zz1000"] = [_zzd.get(x) for x in _hist["d"]]
+        except Exception as _ez:
+            print("[WARN] zz1000:", str(_ez)[:80]); _hist["zz1000"] = [None] * len(_hist["d"])
     except Exception as _e:
         print("[WARN] ovhist:", str(_e)[:80]); _hist = {"d": [], "sh": [], "spx": []}
     if 'ovstab2' not in html:
@@ -743,6 +750,8 @@ def main():
         html = html.replace('</style>', '/* ovspacing */.ovhead{margin-bottom:20px}.ovrow{margin:24px 0 16px}.ovread{margin:12px 0 0}#ovhist{margin-top:38px;padding-top:20px;border-top:1px solid #e6e9ec}#ovhcharts{margin-top:10px}.ovhbox{margin:26px 0 34px}.ovhsvg{height:230px}.ovhctl{margin:20px 0 10px}#ovbal6{margin-top:40px;padding-top:20px;border-top:1px solid #e6e9ec}.ovbrow{margin:9px 0}.ovgwrap{margin:6px 0}.ovbody{padding:0 6px}' + '\n</style>')
     if 'ovbig-ovwrap' not in html:
         html = html.replace('</style>', '.ovbig-ovwrap{max-width:1180px}.ovwrap{max-width:1180px}.ovhead{font-size:14px;gap:20px}.ovhead .ovr b{font-size:18px}.ovnote{font-size:12.5px}.ovrow{gap:44px;margin:16px 0 6px}.ovcol{max-width:430px;gap:6px}.ovcap{font-size:13.5px}.ovchip{font-size:13px;padding:3px 11px;border-radius:12px}.ovgwrap{width:470px}.ovgcap{font-size:13.5px}.ovgbar{height:16px;border-radius:8px;margin:22px 0 20px}.ovgdot{width:22px;height:22px;top:-3px}.ovgthr{top:-6px;bottom:-6px;width:3px}.ovgticks{font-size:12px;height:18px}.ovghint{font-size:12px}.ovread{font-size:14px;line-height:1.7}#ovhist{max-width:none;margin-top:18px}.ovhcap{font-size:13px}.ovhtitle{font-size:13px;margin:8px 0 2px}.ovhsvg{width:100%;height:200px}.ovhctl{margin-top:8px}#ovhread{font-size:13px}#ovhslider{height:22px}#ovbal6{margin-top:16px;width:100%}.ovbrow{font-size:13px;gap:12px;margin:5px 0}.ovbname{width:132px}.ovbbar{height:12px}.ovbdot{width:12px;height:12px;top:-1px}.ovbmid{top:-3px;bottom:-3px}.ovbval{width:62px;font-size:13px}' + '\n</style>')
+    if 'ov1000css' not in html:
+        html = html.replace('</style>', '/* ov1000css */#ov1000{margin-top:20px;padding-top:14px;border-top:1px solid #e6e9ec}.ovc1000head{font-size:13px;color:#3d4852;margin-bottom:4px}.ovc1000head b{color:#1f3c48}.ovc1000legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:#6b7480;margin:4px 0 6px}.ovc1000legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px}.ovc1000svg{width:100%;height:260px;display:block}.ov1000read{font-size:12.5px;color:#1f3c48;margin-top:6px}' + '\n</style>')
     js = (SRC / "_interactive.js").read_text(encoding="utf-8")
 
     s0 = html.index("<script>"); s1 = html.index("</script>")
