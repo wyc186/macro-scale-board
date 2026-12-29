@@ -647,9 +647,9 @@ def main():
                 _ms.append(d0)
         if _ms:
             _old = min(_ms).isoformat(); _new = max(_ms).isoformat()
-            html = re.sub(r'<div class="date">数据截至 \d{4}-\d{2}-\d{2}',
-                          '<div class="date">数据最旧 ' + _old + ' ｜ 最新 ' + _new + ' ｜ 生成于 ' + _date.today().isoformat(),
-                          html, count=1)
+            _dpre = '<div class="date">数据最旧 ' + _old + ' ｜ 最新 ' + _new + ' ｜ 生成于 ' + _date.today().isoformat()
+            html = re.sub(r'<div class="date">(?:数据截至 \d{4}-\d{2}-\d{2}|数据最旧 \d{4}-\d{2}-\d{2} ｜ 最新 \d{4}-\d{2}-\d{2} ｜ 生成于 \d{4}-\d{2}-\d{2})',
+                          _dpre, html, count=1)
     except Exception as _e:
         print("[WARN] date update:", str(_e)[:80])
     # 页脚：生成日 & 数据来源
