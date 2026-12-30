@@ -48,6 +48,14 @@ def main():
     for f in ['NEW_ASSET_README.md','DASHBOARD_README.md','COMBO_TEST.md']:
         if os.path.exists(os.path.join(ROOT,f)): shutil.copy2(os.path.join(ROOT,f),os.path.join(DST,'docs',f))
     shutil.copy2(os.path.join(ROOT,'vendor','echarts.min.js'),os.path.join(DST,'vendor','echarts.min.js'))
+    for f in ['NEW_STRATEGIES_REVIEW_20261230.md']:
+        if os.path.exists(os.path.join(ROOT,f)): shutil.copy2(os.path.join(ROOT,f),os.path.join(DST,f))
+    os.makedirs(os.path.join(DST,'source'),exist_ok=True)
+    for f in ['估值趋势复合策略_固收4pct.html','趋势多空策略.html']:
+        p=os.path.join(ROOT,'source',f); q=os.path.join(DST,'source',f)
+        if os.path.exists(p):
+            if os.path.exists(q): os.chmod(q,0o666)
+            shutil.copyfile(p,q)
     # README dynamic
     m=d['metrics'][0]; asof=d['asof']; sig=d['signal_asof']; off=d['sigdate']; w=d['w'][-1]; wv=d['wv'][-1]; E=d['E'][-1]; temp=d['temp'][-1]
     readme='''# 中证1000指增 · 机构信号复刻看板（004194 + 511880）
@@ -64,6 +72,7 @@ def main():
 - 主看板 dashboard.html / index.html：旧版机构看板原文保留；顶部导航「新版 004194」跳到页面底部的新版区块（KPI、决策链、时点探针、净值与回撤、仓位 wv/w/wa、换手率 z + 估值温度、年度收益/超额、指标体系、前 10 交易日、数据状态）。
 - 新版独立页 dashboard_004194.html：只看 004194 + 511880；图已内嵌。
 - 研究报告 report.html / report.md：机构看板逆向解读（基于旧版锐增/贯金数据）。
+- 新策略解读：NEW_STRATEGIES_REVIEW_20261230.md（除了004194新版外，机构另外两份策略：中证500增强+固收4pct复合、沪深300趋势多空）。
 - data/：最新数据；此目录：复现代码；docs/：说明；source/：原始 HTML。
 
 ## 口径与边界
