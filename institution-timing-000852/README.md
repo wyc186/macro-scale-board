@@ -13,6 +13,7 @@
 - 新版独立页 dashboard_004194.html：只看 004194 + 511880；图已内嵌。
 - 研究报告 report.html / report.md：机构看板逆向解读（基于旧版锐增/贯金数据）。
 - 新策略解读：NEW_STRATEGIES_REVIEW_20261230.md（除了004194新版外，机构另外两份策略：中证500增强+固收4pct复合、沪深300趋势多空）。
+- 机构两份新策略原页：compound_strategy.html（估值趋势复合策略_固收4pct）、longshort_strategy.html（趋势多空策略）。
 - data/：最新数据；此目录：复现代码；docs/：说明；source/：原始 HTML。
 
 ## 口径与边界

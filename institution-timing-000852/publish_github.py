@@ -56,6 +56,12 @@ def main():
         if os.path.exists(p):
             if os.path.exists(q): os.chmod(q,0o666)
             shutil.copyfile(p,q)
+    # 两份机构新策略，另以 ASCII 文件名提供可直接打开的在线页
+    for srcname,dstname in [('估值趋势复合策略_固收4pct.html','compound_strategy.html'),('趋势多空策略.html','longshort_strategy.html')]:
+        sp=os.path.join(ROOT,'source',srcname); dp=os.path.join(DST,dstname)
+        if os.path.exists(sp):
+            if os.path.exists(dp): os.chmod(dp,0o666)
+            shutil.copyfile(sp,dp)
     # README dynamic
     m=d['metrics'][0]; asof=d['asof']; sig=d['signal_asof']; off=d['sigdate']; w=d['w'][-1]; wv=d['wv'][-1]; E=d['E'][-1]; temp=d['temp'][-1]
     readme='''# 中证1000指增 · 机构信号复刻看板（004194 + 511880）
@@ -73,6 +79,7 @@ def main():
 - 新版独立页 dashboard_004194.html：只看 004194 + 511880；图已内嵌。
 - 研究报告 report.html / report.md：机构看板逆向解读（基于旧版锐增/贯金数据）。
 - 新策略解读：NEW_STRATEGIES_REVIEW_20261230.md（除了004194新版外，机构另外两份策略：中证500增强+固收4pct复合、沪深300趋势多空）。
+- 机构两份新策略原页：compound_strategy.html（估值趋势复合策略_固收4pct）、longshort_strategy.html（趋势多空策略）。
 - data/：最新数据；此目录：复现代码；docs/：说明；source/：原始 HTML。
 
 ## 口径与边界
