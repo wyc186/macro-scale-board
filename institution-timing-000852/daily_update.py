@@ -94,6 +94,14 @@ def main():
         log['rebuild']='v2 dashboard + merged dashboard.html'
     except Exception as e:
         log['rebuild']='error'; log['error']=str(e)[:500]; print('BUILD ERROR:',e); raise
+    try:
+        gp=subprocess.run([sys.executable, os.path.join(ROOT,'publish_github.py')], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        if gp.returncode==0:
+            log['github']='ok'; print(gp.stdout.strip())
+        else:
+            log['github']='error'; log['github_error']=(gp.stderr or gp.stdout)[-500:]; print('GITHUB PUBLISH ERROR:', log['github_error'])
+    except Exception as e:
+        log['github']='error'; log['github_error']=str(e)[:500]; print('GITHUB PUBLISH ERROR:',e)
     with open(os.path.join(DATA,'update_log.jsonl'),'a',encoding='utf-8') as f:
         f.write(json.dumps(log,ensure_ascii=False)+'\n')
     print('UPDATE', log['time'])
