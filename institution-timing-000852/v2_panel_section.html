@@ -1,0 +1,59 @@
+<section id="v2">
+  <div class="sec-head"><span class="sec-num">NEW</span><h2>新版 Δ50 · 中证1000指增公募（004194）+ 银华日利（511880）</h2><span class="sec-sub">日更数据 · 2020-01-06 → <span id="v2AsOf"></span> · 推断信号 <span id="v2SignalAsOf"></span></span></div>
+  <div class="card">
+    <div class="callout warn" id="v2StatusLine"></div>
+    <div class="kpi-grid" id="v2Kpis"></div>
+    <div class="card-head"><h3>新版最新一天：从信号到目标仓位</h3><span class="hint" id="v2DecisionDate"></span></div>
+    <div class="decision-grid">
+      <div class="dbox"><div class="k">① 估值温度（重建）</div><div class="v" id="v2DecTemp">—</div><div class="n">0.5×PE_TTM 分位 + 0.5×PB 分位</div></div>
+      <div class="arrow">→</div>
+      <div class="dbox"><div class="k">② 估值底仓 wv</div><div class="v" id="v2DecWv">—</div><div class="n">沿用最后状态</div></div>
+      <div class="arrow">→</div>
+      <div class="dbox"><div class="k">③ 趋势开关 E</div><div class="v" id="v2DecE">—</div><div class="n">z = <span id="v2DecZ">—</span></div></div>
+      <div class="arrow">→</div>
+      <div class="dbox final"><div class="k">④ 最终目标仓位 w</div><div class="v" id="v2DecW">—</div><div class="n">clip(wv + 50×(2E−1), 0, 100)</div></div>
+    </div>
+    <div class="decision-foot">新版最新信号为推断：12-08 之后 temp 用 Wind PE/PB 的 1250 个观测滚动分位重建；z 原公式未披露，E 沿用最后官方状态；wv 沿用 30%。</div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>新版时点探针</h3><span class="hint">拖动任意一天，读新版三层状态与净值</span></div>
+    <div class="probe-head">
+      <label for="v2ProbeRange">选一天</label>
+      <input type="range" id="v2ProbeRange" min="0" max="1" value="0">
+      <button class="btn" id="v2Prev">← 前一交易日</button>
+      <button class="btn" id="v2Next">下一交易日 →</button>
+    </div>
+    <div class="probe-date" id="v2ProbeDate"></div>
+    <div class="probe-sub" id="v2ProbeChange"></div>
+    <div class="probe-readout" id="v2ProbeReadout"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>新版净值与回撤</h3><span class="hint">004194 / 511880 · 旧版机构数据与曲线保持不动</span></div>
+    <div id="v2NavChart" class="chart" style="height:600px"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>新版仓位：估值底仓 wv × 趋势覆盖 E</h3><span class="hint">w = clip(wv + 50×(2E−1), 0, 100) · 红底 = E=1</span></div>
+    <div id="v2WeightChart" class="chart" style="height:360px"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>新版信号源：换手率 z（滞回阈值）与估值温度</h3><span class="hint">z 仅 12-07 前有官方值；12-08 后 z 未披露（留空）；温度 12-08 后为重建</span></div>
+    <div id="v2SignalChart" class="chart" style="height:530px"></div>
+  </div>
+  <div class="card">
+    <h3>新版年度收益与超额（%）</h3>
+    <div class="table-wrap"><table><thead><tr><th>年</th><th class="num">新策略</th><th class="num">004194</th><th class="num">511880</th><th class="num">中证1000</th><th class="num">004194超额</th><th class="num">新策略−指数</th></tr></thead><tbody id="v2YearBody"></tbody></table></div>
+    <p class="note">超额=004194收益−中证1000指数收益（未做官方95%指数+5%活期的权重调整）。2026 截至最新数据日。</p>
+  </div>
+  <div class="card">
+    <h3>新版 7 条净值指标</h3>
+    <div class="table-wrap"><table><thead><tr><th>组合</th><th class="num">累计</th><th class="num">年化</th><th class="num">波动</th><th class="num">最大回撤</th><th class="num">夏普</th><th class="num">卡玛</th><th>回撤高点→低点</th></tr></thead><tbody id="v2MetricsBody"></tbody></table></div>
+  </div>
+  <div class="card">
+    <h3>新版前 10 个交易日</h3>
+    <div class="table-wrap"><table><thead><tr><th class="num">#</th><th>日期</th><th class="num">当日涨幅</th><th class="num">对数收益贡献</th><th class="num">当日权重</th></tr></thead><tbody id="v2Top10Body"></tbody></table></div>
+  </div>
+  <div class="card">
+    <h3>新版数据状态</h3>
+    <div class="table-wrap"><table><tbody id="v2StatusBody"></tbody></table></div>
+  </div>
+</section>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中证1000估值温度 × ZW多态趋势｜工程复刻看板</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#edf1f6;color:#17263a;font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.hero{background:linear-gradient(115deg,#0b2237 0%,#123d5e 55%,#0f5e64 100%);color:#fff;padding:26px 32px 30px}
+.hero-inner{max-width:1440px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.eyebrow{letter-spacing:1.6px;color:#88c9d0;font-size:11px}
+h1{font-size:38px;margin:6px 0 8px;font-weight:650;line-height:1.2}
+h1 span{font-weight:300;opacity:.7}
+.sub{font-size:13px;color:#c7d9e8}
+.sub b{color:#fff}
+.hero-live{padding:12px 22px;border-left:1px solid #6c95b2;min-width:260px}
+.hero-live-lab{font-size:12px;color:#b9d5e4}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ee0a1;margin-right:6px;box-shadow:0 0 0 4px rgba(62,224,161,.14)}
+.hero-live-val{font-size:50px;font-weight:700;line-height:1.05}
+.hero-live-val small{font-size:20px;font-weight:400;margin-left:2px}
+.hero-live-sub{font-size:12px;color:#b9d5e4}
+.sticky-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #cad6e4}
+.nav-inner{max-width:1440px;margin:0 auto;padding:0 26px;display:flex;gap:2px;overflow-x:auto}
+.sticky-nav a{display:block;padding:12px 14px;color:#546b80;font-size:13px;border-bottom:2px solid transparent;white-space:nowrap}
+.sticky-nav a:hover{color:#1c5e9b;border-bottom-color:#1c5e9b}
+main{max-width:1440px;margin:0 auto;padding:20px 24px 50px}
+section{scroll-margin-top:60px;margin-bottom:36px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;padding:0 2px}
+.sec-num{font-size:13px;font-weight:700;color:#1f5fa8;letter-spacing:1px}
+.sec-head h2{font-size:22px;margin:0}
+.sec-head .sec-sub{font-size:12px;color:#73869a;margin-left:4px}
+.card{background:#fff;border:1px solid #d8e0eb;border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(16,42,67,.04)}
+.card h3{font-size:16px;margin:0 0 10px;color:#183a5c}
+.card .hint{font-size:11px;color:#8497a9;font-weight:400}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.card-head h3{margin:0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #d8e0eb;border-radius:11px;padding:12px 14px 11px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#1f5fa8}
+.kpi.red:before{background:#c0392b}.kpi.orange:before{background:#d98b1f}.kpi.green:before{background:#16855b}.kpi.grey:before{background:#8294a7}
+.kpi .label{font-size:12px;color:#607589}
+.kpi .value{font-size:27px;font-weight:650;letter-spacing:-.5px;line-height:1.3;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:11px;color:#8a9bad}
+.decision-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.25fr;gap:8px;align-items:stretch}
+.dbox{border:1px solid #d9e3ee;border-radius:10px;padding:13px 15px;background:#f8fbfe}
+.dbox .k{font-size:12px;color:#6a7f93}
+.dbox .v{font-size:29px;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums}
+.dbox .n{font-size:12px;color:#72879b}
+.dbox.final{background:#eef6ff;border-color:#a8c6e8}
+.dbox.final .v{color:#184e8a}
+.arrow{display:flex;align-items:center;justify-content:center;color:#7e98b2;font-size:24px}
+.decision-foot{font-size:12px;color:#74899d;margin-top:10px}
+.probe-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.probe-head label{font-size:13px;color:#36536e;font-weight:600}
+#probeRange{flex:1;min-width:200px;accent-color:#1f5fa8}
+.btn{border:1px solid #c9d6e5;background:#f8fbff;border-radius:6px;padding:5px 10px;font-size:12px;color:#36536e;cursor:pointer}
+.btn:hover{background:#eef5ff}
+.probe-date{font-size:20px;font-weight:650;margin-top:6px;color:#184e8a}
+.probe-sub{font-size:12px;color:#7d90a3;margin-bottom:8px}
+.probe-readout{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+.pr{border:1px solid #e0e7f0;background:#f9fbfe;border-radius:8px;padding:7px 9px}
+.pr .k{font-size:11px;color:#778a9e}
+.pr .v{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.chart{width:100%}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#f3f7fb;color:#506679;font-weight:600;text-align:left;padding:7px 9px;border-bottom:1px solid #d5e0ec;white-space:nowrap}
+td{padding:6px 9px;border-bottom:1px solid #edf2f7;vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#fbfdff}
+tr.row-main td{background:#f4f9ff;font-weight:600}
+.note{font-size:12px;color:#7d90a3;margin:8px 0 0}
+.callout{background:#f4f8ff;border-left:4px solid #2d6cae;padding:10px 13px;border-radius:0 7px 7px 0;font-size:13px;color:#28445e;margin:8px 0}
+.callout.warn{background:#fff8ee;border-left-color:#d98b1f}
+.callout.bad{background:#fdf2f1;border-left-color:#c0392b}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;background:#e8f1fb;color:#21588f}
+.tag.ok{background:#e9f6ef;color:#196b46}
+.tag.warn{background:#fff2df;color:#9c6310}
+.tag.bad{background:#fde8e6;color:#a72c22}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tr-box{border:1px solid #dce5ee;border-radius:9px;padding:10px 13px;background:#fafcfe}
+.tr-box h4{font-size:13px;margin:0 0 5px}
+.tr-box ul{margin:0;padding-left:17px;color:#465c70;font-size:12.5px}
+.formula-box{background:#0d2a43;color:#dff3ff;border-radius:10px;padding:17px 20px;margin-bottom:12px}
+.formula-line{font-size:27px;font-weight:600;letter-spacing:.5px;font-family:Consolas,Menlo,monospace}
+.formula-sub{font-size:12px;color:#8dbddb;margin-top:4px}
+.lab-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.lab-controls label{font-size:12px;color:#4e6781}
+select{border:1px solid #c7d4e2;border-radius:6px;padding:5px 9px;background:#fff;font-size:13px;color:#213c57}
+.lab-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 4px}
+.ls{border:1px solid #dce6f0;border-radius:8px;padding:7px 10px;background:#f9fbfe}
+.ls .k{font-size:11px;color:#75899c}
+.ls .v{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
+.toprow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pill{border:1px solid #d5e0ec;border-radius:20px;padding:4px 12px;font-size:12px;background:#f7fbff}
+footer{max-width:1440px;margin:0 auto;padding:0 24px 40px;font-size:11.5px;color:#7d90a3;line-height:1.8}
+footer code{background:#e5ecf4;padding:1px 4px;border-radius:3px}
+@media(max-width:1000px){.g2,.g3,.triple{grid-template-columns:1fr}.lab-stats{grid-template-columns:repeat(3,1fr)}.probe-readout{grid-template-columns:repeat(4,1fr)}.decision-grid{grid-template-columns:1fr}.arrow{display:none}h1{font-size:30px}.g4{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">INSTITUTIONAL TIMING · REVERSE-ENGINEERED · ENGINEERING DASHBOARD</div>
+      <h1>中证1000估值温度 <span>×</span> ZW多态趋势</h1>
+      <div class="sub"><b>工程复刻看板</b> · 数据 2020-01-06 → 2026-12-07 · 1,677 个交易日 · 6.90 年 · 原看板内嵌 D 数据复算</div>
+    </div>
+    <div class="hero-live">
+      <div class="hero-live-lab"><span class="dot"></span>最新信号 · <span id="heroDate"></span></div>
+      <div class="hero-live-val"><span id="heroW"></span><small>%</small></div>
+      <div class="hero-live-sub">风险资产目标仓位 · 空仓 <span id="heroZero"></span> 个交易日</div>
+    </div>
+  </div>
+</header>
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#overview">总览</a>
+    <a href="#rules">规则与复现</a>
+    <a href="#checkup">回测体检</a>
+    <a href="#lab">参数实验室</a>
+    <a href="#top10">前10交易日</a>
+    <a href="#trades">调仓记录</a>
+    <a href="#verify">数据校验</a>
+  </div>
+</nav>
+<main>
+<section id="overview">
+  <div class="kpi-grid" id="kpiGrid"></div>
+  <div class="card">
+    <div class="card-head"><h3>最新一天：从信号到目标仓位</h3><span class="hint" id="decisionDate"></span></div>
+    <div class="decision-grid">
+      <div class="dbox"><div class="k">① 估值温度</div><div class="v" id="decTemp">—</div><div class="n">0.5×PE_TTM 分位 + 0.5×PB 分位 · 5年滚动</div></div>
+      <div class="arrow">→</div>
+      <div class="dbox"><div class="k">② 估值底仓 wv</div><div class="v" id="decWv">—</div><div class="n">估值阶梯状态（有记忆）</div></div>
+      <div class="arrow">→</div>
+      <div class="dbox"><div class="k">③ 趋势开关 E</div><div class="v" id="decE">—</div><div class="n">z = <span id="decZ">—</span> · 阈值 1.2 / −1.7 · 滞回</div></div>
+      <div class="arrow">→</div>
+      <div class="dbox final"><div class="k">④ 最终目标仓位 w</div><div class="v" id="decW">—</div><div class="n">clip(wv + 30×(2E−1), 0, 100)</div></div>
+    </div>
+    <div class="decision-foot">算式：<span id="decisionLine"></span>。w 是<strong>信号日收盘得到的目标</strong>；T+1 日收盘按净值价调仓，T+2 起才用新权重吃收益。期间不重新调回，权重随涨跌漂移（wa）。</div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>时点探针</h3><span class="hint">拖动任意一天，读当日各层状态</span></div>
+    <div class="probe-head">
+      <label for="probeRange">选一天</label>
+      <input type="range" id="probeRange" min="0" max="1" value="0">
+      <button class="btn" id="prevDay">← 前一交易日</button>
+      <button class="btn" id="nextDay">下一交易日 →</button>
+    </div>
+    <div class="probe-date" id="probeDate"></div>
+    <div class="probe-sub" id="probeChange"></div>
+    <div class="probe-readout" id="probeReadout"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>净值曲线与回撤</h3><span class="hint">悬停看日期读数 · 下方滑块缩放 · 红底为 E=1</span></div>
+    <div id="navChart" class="chart" style="height:620px"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>仓位：估值底仓 wv × 趋势覆盖 E</h3><span class="hint">w = clip(wv + 30×(2E−1), 0, 100) · 红底 = E=1</span></div>
+    <div id="weightChart" class="chart" style="height:360px"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>信号源：换手率 z（滞回阈值）与估值温度</h3><span class="hint">z 只用沪深300换手率；温度用中证1000 PE/PB</span></div>
+    <div id="signalChart" class="chart" style="height:530px"></div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="sec-head"><span class="sec-num">01</span><h2>规则与复现</h2><span class="sec-sub">原文只给了骨架，底层 a~h / z 未完整披露 —— 本页把能做的验证都做了</span></div>
+  <div class="card">
+    <div class="formula-box">
+      <div class="formula-line">w = clip( wv + 30 × (2E − 1), 0, 100 )</div>
+      <div class="formula-sub">估值温度 → wv（基础仓位，20%~80%）　｜　换手率 z → E（0/1 迟滞开关）　｜　Δ = 30pp</div>
+    </div>
+    <div class="triple">
+      <div class="tr-box"><h4>看板明说的</h4><ul>
+        <li>温度 = 0.5×PE_TTM 分位 + 0.5×PB 分位，近 5 年窗口</li>
+        <li>初始 20%；低估区加仓、甚低估区不低于 50%；高估区 ≤30%；高估回中性 → 20%</li>
+        <li>低估区内只增不减</li>
+        <li>E 由 z 触发：≥1.2 开、≤−1.7 关；E=1 +30pp，E=0 −30pp</li>
+        <li>信号滞后 1 个交易日；年化按 243 日、rf=2%、基准成本 0</li>
+      </ul></div>
+      <div class="tr-box"><h4>我们从数据倒推的（推断）</h4><ul>
+        <li>温度约 ≤15~20 属低估区、≈80 属高估区（从交易标签推）</li>
+        <li>wv 阶梯：20→35 →50 →60 →70 →80（见下表）</li>
+        <li>温度 50 左右先降一档 80→60，80 以上落到 30，再回 20</li>
+        <li>同为 13.6，2020-02 加到 35，2026-11 只加到 30 —— 不是温度的确定函数</li>
+      </ul></div>
+      <div class="tr-box"><h4>仍未披露 / 无法复算</h4><ul>
+        <li>「估值温度规则 a~h」原文没有列</li>
+        <li>z 的完整算法：只说 60 日窗口 / 243 日换手率波动窗口，公式未给</li>
+        <li>我们试过多种标准化口径，复相关最高仅 0.36，没复出来</li>
+        <li>PE/PB 原始日序列、锐增模拟的选样时点与费用</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>估值层：从 9 次 wv 变动倒推（信号日温度）</h3><span class="hint">不是 a~h 原文，仅是可观察到的行为</span></div>
+    <div class="table-wrap"><table><thead><tr><th>执行日</th><th class="num">信号日温度</th><th class="num">wv 前</th><th class="num">wv 后</th></tr></thead><tbody id="inferredBody"></tbody></table></div>
+    <p class="note">例子：2020-02-04 信号日温度 13.6 → wv 20→35；2026-11-23 同样是 13.6，却只从 20→30。说明温度之外还有状态/隐藏条件。</p>
+  </div>
+  <div class="card">
+    <h3>时间口径：不是当天信号当天用</h3>
+    <div class="callout"><b>T 日收盘</b>：算温度、z，得到 wv、E、w　→　<b>T+1 日收盘</b>：按当日净值价调仓到 w　→　<b>T+2 起</b>：新权重开始吃涨跌（T+1 当日仍是旧仓位）。</div>
+    <p class="note">2024-03-13 z=1.382 → E 翻 1；3-14 收盘从 50% 调到 100%；3-15 起 100% 才开始吃收益。若中间放假，取下一个交易日。</p>
+  </div>
+</section>
+
+<section id="checkup">
+  <div class="sec-head"><span class="sec-num">02</span><h2>回测体检</h2><span class="sec-sub">数字都能复算，但漂亮数字还需要几个反问</span></div>
+  <div class="card">
+    <div class="card-head"><h3>7 条净值：页面数字逐项复算</h3><span class="hint">所有数值取自原看板内嵌 metrics</span></div>
+    <div class="table-wrap"><table><thead><tr><th>组合</th><th class="num">累计</th><th class="num">年化</th><th class="num">波动</th><th class="num">最大回撤</th><th class="num">夏普</th><th class="num">卡玛</th><th>回撤高点→低点</th></tr></thead><tbody id="metricsBody"></tbody></table></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <h3>同平均仓位基准（控制 exposure）</h3>
+      <div id="sameBench"></div>
+      <p class="note">49.65% 锐增 / 50.35% 贯金，每日再平衡。相对它 18.22−12.86 = <b>+5.36pp/年</b>，回撤 −11.54% vs −18.16%。这一步才说明择时有价值。</p>
+    </div>
+    <div class="card">
+      <h3>分年与分段：超额从哪来</h3>
+      <div class="table-wrap"><table><thead><tr><th>年份</th><th class="num">整合</th><th class="num">纯估值</th><th class="num">锐增100%</th><th class="num">中证1000</th><th class="num">同仓位静态</th><th class="num">超额</th></tr></thead><tbody id="yearBody"></tbody></table></div>
+      <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>分段</th><th class="num">整合年化</th><th class="num">同仓位静态</th><th class="num">差额</th></tr></thead><tbody id="subBody"></tbody></table></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>简单趋势替代：把 ZW 换成沪深300均线（同一估值层、同一数据）</h3><span class="hint">由 300 日收盘价自算，本页作者构造</span></div>
+    <div class="table-wrap"><table><thead><tr><th>趋势开关</th><th class="num">年化</th><th class="num">波动</th><th class="num">最大回撤</th><th class="num">夏普</th><th class="num">翻转次数</th></tr></thead><tbody id="altBody"></tbody></table></div>
+    <p class="note">MA60 的年化、回撤、夏普都不输原版 —— 「ZW 多态」没有展示出独特增量。仅同段样本内测试，不是完整稳健性研究。</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>看板自带的敏感性：±30pp 不是夏普最优</h3><span class="hint">原看板 D.sens 原值</span></div>
+    <div class="table-wrap"><table><thead><tr><th>情景</th><th class="num">累计</th><th class="num">年化</th><th class="num">波动</th><th class="num">最大回撤</th><th class="num">夏普</th><th class="num">卡玛</th><th class="num">平均仓位</th><th class="num">调仓</th></tr></thead><tbody id="sensBody"></tbody></table></div>
+    <p class="note">收益随 delta 单调升，但 ±20pp 的夏普 1.522 / 卡玛 1.738 比基准 ±30pp 更高。参数是挑出来的，没有先验。</p>
+  </div>
+  <div class="card">
+    <h3>体检结论（按严重度）</h3>
+    <div class="callout warn"><b>无样本外。</b>6.9 年只有 24 次调仓、15 次 E 翻转；核心参数（a~h、z 公式、阈值、5年窗口、30pp）全部样本内。</div>
+    <div class="callout warn"><b>收益集中。</b>2020–2023 相对同仓位静态仅 +0.73pp/年，2024–2026 才 +12.24pp/年；对数收益前 10 天占 40.8%，去掉涨幅前 5 天，年化 13.13%。</div>
+    <div class="callout warn"><b>口径错位。</b>中证1000 的估值温度 + 沪深300 的换手率 z + 锐增模拟的净值；锐增与中证1000 日收益相关 0.675。</div>
+    <div class="callout warn"><b>不可交易风险。</b>锐增模拟是模拟组合：无申赎费、无滑点、无容量；基准成本 0，单边 0.1% 敏感性只把 18.22→18.05。</div>
+    <div class="callout"><b>可保留的部分：</b>数据算术自洽（1677/1677）；lag=1 真；估值层/趋势层骨架逻辑清楚；敏感性表与历史分年都公开。</div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="sec-head"><span class="sec-num">03</span><h2>参数实验室</h2><span class="sec-sub">浏览器内即时重算：Δ 和趋势开关换掉，结果会怎样？</span></div>
+  <div class="card">
+    <div class="lab-controls">
+      <label>趋势开关
+        <select id="labMode">
+          <option value="zw">ZW 多态（原版 E）</option>
+          <option value="ma60">沪深300 MA60 替代</option>
+          <option value="pure">纯估值（不用趋势）</option>
+        </select>
+      </label>
+      <label>趋势调整 Δ
+        <select id="labDelta">
+          <option value="10">±10pp</option>
+          <option value="20">±20pp</option>
+          <option value="30" selected>±30pp（原版）</option>
+          <option value="40">±40pp</option>
+          <option value="50">±50pp</option>
+        </select>
+      </label>
+      <button class="btn" id="labReset">恢复原版</button>
+      <span class="hint" id="labHint"></span>
+    </div>
+    <div class="lab-stats" id="labStats"></div>
+    <div id="labChart" class="chart" style="height:360px"></div>
+    <p class="note">「原版」用看板内存量行情的 w。其余情景用同一套漂移模拟（w[0]=20%，E[i−1]/wv[i] → w[i] → 漂移），结果与原看板末位小数会有 ±0.01 的差异。纯粹估值用原看板 navV；MA60 用初始权重 20% 的近似。</p>
+  </div>
+</section>
+
+<section id="top10">
+  <div class="sec-head"><span class="sec-num">04</span><h2>前 10 个交易日</h2><span class="sec-sub">10 天只占 0.6% 的交易日，却贡献 40.8% 的对数收益</span></div>
+  <div class="card">
+    <div class="toprow" id="topPills"></div>
+    <div class="table-wrap"><table><thead><tr><th class="num">#</th><th>日期</th><th class="num">当日涨幅</th><th class="num">对数收益贡献</th><th class="num">当日实际权重</th></tr></thead><tbody id="top10Body"></tbody></table></div>
+    <p class="note">按当日净值涨幅排序，不是按时间。时间分布：2024 年 6 天、2025 年 3 天、2026 年 1 天；最早 2024-09-27，最晚 2026-06-18，跨约 21 个月。10 天里 7 天是 100% 满仓。</p>
+    <div id="topAfter"></div>
+  </div>
+</section>
+
+<section id="trades">
+  <div class="sec-head"><span class="sec-num">05</span><h2>调仓记录（24 次）</h2><span class="sec-sub">16 次趋势 + 8 次估值 · 来自原看板 D.trades</span></div>
+  <div class="card">
+    <div class="table-wrap"><table><thead><tr><th>调仓日</th><th class="num">调仓前</th><th class="num">调仓后</th><th class="num">估值目标</th><th>触发原因</th><th class="num">多态 E</th><th class="num">信号温度</th><th>区域</th></tr></thead><tbody id="tradeBody"></tbody></table></div>
+    <p class="note">调仓日是执行日（T+1 收盘）；信号温度为前一交易日温度。新仓位从再下一交易日起吃收益。</p>
+  </div>
+</section>
+
+<section id="verify">
+  <div class="sec-head"><span class="sec-num">06</span><h2>数据校验</h2><span class="sec-sub">能复算的、不能复算的，都贴在前面</span></div>
+  <div class="card"><div class="kpi-grid" id="checkGrid"></div></div>
+  <div class="card">
+    <h3>最大回撤：2026-07-01 → 2026-07-20</h3>
+    <div id="ddText"></div>
+  </div>
+  <div class="card">
+    <h3>这份看板的工程边界</h3>
+    <ul style="margin:0;padding-left:18px;color:#465c70;font-size:13px">
+      <li>它是<strong>离线快照复刻</strong>：数据来自机构 HTML 的 <code>const D</code>（1,677 天），不是每天自动更新。没有原始 PE/PB/换手率接口，也没有 a~h 原文。</li>
+      <li>所有“回测数字”直接读原看板：本页没有重新生成投资建议，也没有改原看板的参数。</li>
+      <li>能复算的：w 合成公式、净值、回撤、交易次数、换手；不能复算的：温度、z、a~h —— 已在前面的 <span class="tag warn">未知</span> 标出来。</li>
+      <li>本页的「参数实验室」「同仓位静态」「MA60替代」「前10天」为本页作者构造，供体检用，不是原看板结论。</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>
+  数据：机构择时看板内嵌 <code>const D</code>（valuation_trend_000852_ruizeng_5y.html）｜ 2020-01-06 → 2026-12-07 · 1,677 交易日 ｜ 本页为工程复刻，不构成投资建议。<br>
+  工程：<code>build_dashboard.py</code> 生成（数据 → 校验 → 模板 → dashboard.html），ECharts 5.4.3 内联，无外链。
+</footer>
+<script>/*__ECHARTS__*/</script>
+<script>
+const P = /*__PAYLOAD__*/;
+const N = P.dates.length;
+const $ = function(s){ return document.querySelector(s); };
+const f2 = function(x,d){ if(x===null||x===undefined||isNaN(x)) return '—'; return Number(x).toFixed(d===undefined?2:d); };
+const pct = function(x,d){ if(x===null||x===undefined||isNaN(x)) return '—'; return (x>0?'+':'')+Number(x).toFixed(d===undefined?2:d)+'%'; };
+const num0 = function(x){ return Number(x).toFixed(0); };
+const safeColor = function(x){ return x>0?'#c0392b':(x<0?'#16855b':'#475569'); };
+
+// ---------- 头部 / 决策卡 / KPI ----------
+$('#heroDate').textContent = P.dates[N-1];
+$('#heroW').textContent = num0(P.w[N-1]);
+var zeroDays=0; for(var zi=N-1; zi>=0 && P.w[zi]===0; zi--) zeroDays++;
+$('#heroZero').textContent = zeroDays;
+$('#decisionDate').textContent = '信号日 ' + P.dates[N-1] + '（当日收盘）';
+$('#decTemp').textContent = f2(P.temp[N-1],1);
+$('#decWv').textContent = f2(P.wv[N-1],0)+'%';
+$('#decE').textContent = String(P.E[N-1]);
+$('#decZ').textContent = f2(P.z[N-1],2);
+$('#decW').textContent = f2(P.w[N-1],0)+'%';
+$('#decisionLine').textContent = 'wv '+f2(P.wv[N-1],0)+'% '+(P.E[N-1]===1?'+':'−')+' 30pp = '+f2(P.w[N-1],0)+'%';
+var avgActual = P.wa.reduce(function(a,b){return a+b;},0)/N;
+var mm = P.metrics[0];
+var kpis = [
+  {label:'累计收益', val:pct(mm.total,2), sub:'1 元 → '+(1+mm.total/100).toFixed(2)+' 元', cls:'red'},
+  {label:'年化收益', val:f2(mm.ann,2)+'%', sub:'243 日/年 · 6.90 年', cls:''},
+  {label:'最大回撤', val:f2(mm.mdd,2)+'%', sub:P.dates[mm.dd_peak]+' → '+P.dates[mm.dd_trough], cls:'green'},
+  {label:'夏普', val:f2(mm.sharpe,3), sub:'(年化−2%) ÷ 年化波动', cls:'orange'},
+  {label:'卡玛', val:f2(mm.calmar,3), sub:'年化 ÷ |最大回撤|', cls:'orange'},
+  {label:'年化波动', val:f2(mm.vol,2)+'%', sub:'日收益标准差×√243', cls:'grey'},
+  {label:'平均目标仓位', val:f2(P.meta.w_avg,2)+'%', sub:'实际权重 avg '+f2(avgActual,2)+'%', cls:'grey'},
+  {label:'调仓 / 换手', val:P.meta.n_trades+' 次', sub:'年化单边换手 '+f2(P.meta.turn,1)+'%', cls:'grey'}
+];
+$('#kpiGrid').innerHTML = kpis.map(function(k){ return '<div class="kpi '+k.cls+'"><div class="label">'+k.label+'</div><div class="value">'+k.val+'</div><div class="sub">'+k.sub+'</div></div>'; }).join('');
+
+// ---------- 时点探针 ----------
+var probeRange = $('#probeRange');
+probeRange.max = N-1; probeRange.value = N-1;
+var probeIdx = N-1;
+function renderProbe(){
+  var i = probeIdx;
+  $('#probeDate').textContent = P.dates[i];
+  var ch = (i>0) ? (P.navs.nav[i]/P.navs.nav[i-1]-1)*100 : null;
+  var changed = (i>0 && Math.abs(P.w[i]-P.w[i-1])>0.01);
+  var chTxt = (i===0) ? '起始日' : (changed ? ('◎ 当日调仓：'+f2(P.w[i-1],0)+'% → '+f2(P.w[i],0)+'%') : '— 当日无调仓');
+  $('#probeChange').innerHTML = chTxt + (ch===null?'':' · 当日策略涨跌 '+pct(ch,2));
+  var items = [
+    ['估值温度', f2(P.temp[i],1)],
+    ['底仓 wv', f2(P.wv[i],0)+'%'],
+    ['换手率 z', f2(P.z[i],2)],
+    ['趋势 E', String(P.E[i])],
+    ['目标 w', f2(P.w[i],0)+'%'],
+    ['实际权重 wa', f2(P.wa[i],2)+'%'],
+    ['策略净值', f2(P.navs.nav[i],4)],
+    ['策略涨跌', ch===null?'—':pct(ch,2)]
+  ];
+  $('#probeReadout').innerHTML = items.map(function(it){ return '<div class="pr"><div class="k">'+it[0]+'</div><div class="v">'+it[1]+'</div></div>'; }).join('');
+}
+probeRange.addEventListener('input', function(){ probeIdx = +probeRange.value; renderProbe(); });
+$('#prevDay').addEventListener('click', function(){ if(probeIdx>0) probeIdx--; probeRange.value=probeIdx; renderProbe(); });
+$('#nextDay').addEventListener('click', function(){ if(probeIdx<N-1) probeIdx++; probeRange.value=probeIdx; renderProbe(); });
+renderProbe();
+
+// ---------- charts 公共 ----------
+var ddbase = [];
+(function(){ var peak = -Infinity; for(var i=0;i<N;i++){ peak=Math.max(peak,P.navs.nav[i]); ddbase.push(+(((P.navs.nav[i]/peak-1)*100).toFixed(3))); } })();
+var sameScaled = P.extras.same_nav.map(function(x){ return x*P.navs.nav[0]; });
+var charts = {};
+
+function navTooltip(ps){
+  var i = ps[0].dataIndex;
+  var s = '<b>'+P.dates[i]+'</b><br>';
+  ps.forEach(function(p){
+    if(p.seriesName==='回撤') return;
+    s += p.marker + p.seriesName + ': <b>' + Number(p.value).toFixed(4) + '</b><br>';
+  });
+  s += '<span style="opacity:.8">回撤 '+ddbase[i].toFixed(2)+'% · 温度 '+f2(P.temp[i],1)+' · z '+f2(P.z[i],2)+' · E '+P.E[i]+' · w '+f2(P.w[i],0)+'%</span>';
+  return s;
+}
+
+function makeNavOption(){
+  var names = ['估值+趋势（±30pp）','纯估值温度配置','同平均仓位静态 49.65%','锐增模拟 100%','中证1000 指数'];
+  var D = P.extras.ddinfo;
+  return {
+    animation:false,
+    tooltip:{trigger:'axis', confine:true, backgroundColor:'rgba(15,23,42,.93)', borderWidth:0, textStyle:{color:'#e2ecf7',fontSize:12}, axisPointer:{type:'cross'}, formatter:navTooltip},
+    legend:{top:0,left:64,itemWidth:18,itemHeight:3,textStyle:{fontSize:11,color:'#334155'},data:names},
+    grid:[{left:64,right:24,top:44,height:330},{left:64,right:24,top:405,height:118}],
+    xAxis:[
+      {type:'category',data:P.dates,boundaryGap:false,axisLabel:{show:false},axisLine:{lineStyle:{color:'#cbd5e1'}},axisTick:{show:false}},
+      {gridIndex:1,type:'category',data:P.dates,boundaryGap:false,axisLabel:{fontSize:10,color:'#64748b',hideOverlap:true,formatter:function(v){return v.slice(0,7);}},axisLine:{lineStyle:{color:'#cbd5e1'}},axisTick:{show:false}}
+    ],
+    yAxis:[
+      {type:'value',scale:true,name:'净值',nameTextStyle:{fontSize:10,color:'#64748b'},axisLabel:{fontSize:10,color:'#64748b'},splitLine:{lineStyle:{color:'#eef2f7'}}},
+      {gridIndex:1,type:'value',max:0,name:'回撤%',nameTextStyle:{fontSize:10,color:'#64748b'},axisLabel:{fontSize:10,color:'#64748b',formatter:'{value}%'},splitLine:{show:false}}
+    ],
+    dataZoom:[{type:'inside',xAxisIndex:[0,1]},{type:'slider',xAxisIndex:[0,1],bottom:4,height:18,showDetail:false,borderColor:'#d6deea',fillerColor:'rgba(31,95,168,.12)'}],
+    series:[
+      {name:names[0],type:'line',data:P.navs.nav,showSymbol:false,lineStyle:{color:'#c0392b',width:2.4},itemStyle:{color:'#c0392b'},z:5,
+        markArea:{silent:true,itemStyle:{color:'rgba(192,57,43,.06)'},label:{show:false},data:[[{xAxis:D.peak},{xAxis:D.trough}]]}},
+      {name:names[1],type:'line',data:P.navs.navV,showSymbol:false,lineStyle:{color:'#2f6fb3',width:1.5,type:'dashed'},itemStyle:{color:'#2f6fb3'},z:4},
+      {name:names[2],type:'line',data:sameScaled,showSymbol:false,lineStyle:{color:'#7b8b9a',width:1.3,type:'dotted'},itemStyle:{color:'#7b8b9a'},z:3},
+      {name:names[3],type:'line',data:P.navs.navR,showSymbol:false,lineStyle:{color:'#e08a1e',width:1.2},itemStyle:{color:'#e08a1e'},z:2},
+      {name:names[4],type:'line',data:P.navs.navI,showSymbol:false,lineStyle:{color:'#a3b0bf',width:1.1},itemStyle:{color:'#a3b0bf'},z:1},
+      {name:'回撤',type:'line',xAxisIndex:1,yAxisIndex:1,data:ddbase,showSymbol:false,lineStyle:{color:'#13805a',width:1.2},areaStyle:{color:'rgba(19,128,90,.13)'},z:2}
+    ]
+  };
+}
+
+function makeWeightOption(){
+  var bands = P.bands.map(function(b){ return [{xAxis:b[0]},{xAxis:b[1]}]; });
+  return {
+    animation:false,
+    tooltip:{trigger:'axis',confine:true,backgroundColor:'rgba(15,23,42,.93)',borderWidth:0,textStyle:{color:'#e2ecf7',fontSize:12},
+      formatter:function(ps){ var i=ps[0].dataIndex; var s='<b>'+P.dates[i]+'</b><br>'; ps.forEach(function(p){ s+=p.marker+p.seriesName+': <b>'+f2(p.value,1)+'%</b><br>'; }); s+='<span style="opacity:.8">温度 '+f2(P.temp[i],1)+' · z '+f2(P.z[i],2)+' · E '+P.E[i]+'</span>'; return s; }},
+    legend:{top:0,left:64,itemWidth:18,itemHeight:3,textStyle:{fontSize:11,color:'#334155'},data:['估值目标 wv','目标仓位 w','实际权重 wa（漂移）']},
+    grid:{left:64,right:24,top:38,bottom:28},
+    xAxis:{type:'category',data:P.dates,boundaryGap:false,axisLabel:{fontSize:10,color:'#64748b',hideOverlap:true,formatter:function(v){return v.slice(0,7);}},axisLine:{lineStyle:{color:'#cbd5e1'}},axisTick:{show:false}},
+    yAxis:{type:'value',min:-2,max:102,name:'仓位 %',nameTextStyle:{fontSize:10,color:'#64748b'},axisLabel:{fontSize:10,color:'#64748b',formatter:'{value}%'},splitLine:{lineStyle:{color:'#eef2f7'}}},
+    dataZoom:[{type:'inside'}],
+    series:[
+      {name:'估值目标 wv',type:'line',step:'end',data:P.wv,showSymbol:false,lineStyle:{color:'#2f6fb3',width:1.5,type:'dashed'},itemStyle:{color:'#2f6fb3'},z:3},
+      {name:'目标仓位 w',type:'line',step:'end',data:P.w,showSymbol:false,lineStyle:{color:'#e08a1e',width:2.2},itemStyle:{color:'#e08a1e'},z:4,
+        markArea:{silent:true,itemStyle:{color:'rgba(192,57,43,.065)'},label:{show:false},data:bands}},
+      {name:'实际权重 wa（漂移）',type:'line',data:P.wa,showSymbol:false,lineStyle:{color:'#8494a6',width:1.0},itemStyle:{color:'#8494a6'},z:2}
+    ]
+  };
+}
+
+function makeSignalOption(){
+  var zOn = P.z.map(function(v,i){ return P.E[i]===1?v:null; });
+  var zOff = P.z.map(function(v,i){ return P.E[i]===0?v:null; });
+  var bands = P.bands.map(function(b){ return [{xAxis:b[0]},{xAxis:b[1]}]; });
+  return {
+    animation:false,
+    tooltip:{trigger:'axis',confine:true,backgroundColor:'rgba(15,23,42,.93)',borderWidth:0,textStyle:{color:'#e2ecf7',fontSize:12},
+      formatter:function(ps){ var i=ps[0].dataIndex; var s='<b>'+P.dates[i]+'</b><br>换手率 z <b>'+f2(P.z[i],3)+'</b> · E '+P.E[i]+'<br>温度 <b>'+f2(P.temp[i],1)+'</b> · wv '+f2(P.wv[i],0)+'% · w '+f2(P.w[i],0)+'%'; return s; }},
+    legend:{top:0,left:64,itemWidth:18,itemHeight:3,textStyle:{fontSize:11,color:'#334155'},data:['z（E=1）','z（E=0）','估值温度']},
+    grid:[{left:64,right:24,top:38,height:258},{left:64,right:24,top:340,height:120}],
+    xAxis:[
+      {type:'category',data:P.dates,boundaryGap:false,axisLabel:{show:false},axisLine:{lineStyle:{color:'#cbd5e1'}},axisTick:{show:false}},
+      {gridIndex:1,type:'category',data:P.dates,boundaryGap:false,axisLabel:{fontSize:10,color:'#64748b',hideOverlap:true,formatter:function(v){return v.slice(0,7);}},axisLine:{lineStyle:{color:'#cbd5e1'}},axisTick:{show:false}}
+    ],
+    yAxis:[
+      {type:'value',name:'换手率 z',nameTextStyle:{fontSize:10,color:'#64748b'},axisLabel:{fontSize:10,color:'#64748b'},splitLine:{lineStyle:{color:'#eef2f7'}}},
+      {gridIndex:1,type:'value',min:0,max:100,name:'估值温度',nameTextStyle:{fontSize:10,color:'#64748b'},axisLabel:{fontSize:10,color:'#64748b'},splitLine:{lineStyle:{color:'#eef2f7'}}}
+    ],
+    dataZoom:[{type:'inside',xAxisIndex:[0,1]},{type:'slider',xAxisIndex:[0,1],bottom:4,height:18,showDetail:false,borderColor:'#d6deea',fillerColor:'rgba(31,95,168,.12)'}],
+    series:[
+      {name:'z（E=1）',type:'line',data:zOn,showSymbol:false,connectNulls:false,lineStyle:{color:'#c0392b',width:1.7},itemStyle:{color:'#c0392b'},z:4,
+        markLine:{silent:true,symbol:'none',label:{fontSize:10},data:[
+          {yAxis:1.2,lineStyle:{color:'#c0392b',type:'dashed'},label:{formatter:'1.2 → E=1',color:'#c0392b',position:'insideEndTop'}},
+          {yAxis:-1.7,lineStyle:{color:'#16855b',type:'dashed'},label:{formatter:'−1.7 → E=0',color:'#16855b',position:'insideEndBottom'}}
+        ]},
+        markArea:{silent:true,itemStyle:{color:'rgba(192,57,43,.045)'},label:{show:false},data:bands}},
+      {name:'z（E=0）',type:'line',data:zOff,showSymbol:false,connectNulls:false,lineStyle:{color:'#8393a4',width:1.0},itemStyle:{color:'#8393a4'},z:3},
+      {name:'估值温度',type:'line',xAxisIndex:1,yAxisIndex:1,data:P.temp,showSymbol:false,lineStyle:{color:'#6f42c1',width:1.7},itemStyle:{color:'#6f42c1'},areaStyle:{color:'rgba(111,66,193,.08)'},z:3}
+    ]
+  };
+}
+
+function initCharts(){
+  charts.nav = echarts.init(document.getElementById('navChart'));
+  charts.nav.setOption(makeNavOption(), true);
+  charts.weight = echarts.init(document.getElementById('weightChart'));
+  charts.weight.setOption(makeWeightOption(), true);
+  charts.signal = echarts.init(document.getElementById('signalChart'));
+  charts.signal.setOption(makeSignalOption(), true);
+  window.addEventListener('resize', function(){ Object.keys(charts).forEach(function(k){ charts[k].resize(); }); });
+}
+
+// ---------- tables ----------
+function fillTables(){
+  // metrics
+  var h = '';
+  P.metrics.forEach(function(m,idx){
+    h += '<tr'+(idx===0?' class="row-main"':'')+'><td>'+m.name+'</td><td class="num">'+f2(m.total,2)+'%</td><td class="num">'+f2(m.ann,2)+'%</td><td class="num">'+f2(m.vol,2)+'%</td><td class="num">'+f2(m.mdd,2)+'%</td><td class="num">'+f2(m.sharpe,3)+'</td><td class="num">'+f2(m.calmar,3)+'</td><td>'+P.dates[m.dd_peak]+' → '+P.dates[m.dd_trough]+'</td></tr>';
+  });
+  $('#metricsBody').innerHTML = h;
+  // same bench
+  var s = P.extras.same_perf;
+  $('#sameBench').innerHTML = '<div class="g4">'
+    + '<div class="ls"><div class="k">年化</div><div class="v">'+f2(s.ann,2)+'%</div></div>'
+    + '<div class="ls"><div class="k">波动</div><div class="v">'+f2(s.vol,2)+'%</div></div>'
+    + '<div class="ls"><div class="k">最大回撤</div><div class="v">'+f2(s.mdd,2)+'%</div></div>'
+    + '<div class="ls"><div class="k">夏普</div><div class="v">'+f2(s.sharpe,3)+'</div></div></div>';
+  // years: 2020.. index:0 year,1 strat,2 val,3 S,4 H,5 R,6 G,7 I
+  var yh='';
+  P.years.forEach(function(r){
+    var yy = ''+r[0];
+    var ye = P.extras.year_extra.filter(function(z){return z.year===yy;})[0] || {static:null,excess:null};
+    yh += '<tr><td>'+yy+'</td><td class="num">'+f2(r[1],1)+'</td><td class="num">'+f2(r[2],1)+'</td><td class="num">'+f2(r[5],1)+'</td><td class="num">'+f2(r[7],1)+'</td><td class="num">'+f2(ye.static,1)+'</td><td class="num">'+pct(ye.excess,1)+'</td></tr>';
+  });
+  $('#yearBody').innerHTML = yh;
+  var sh='';
+  P.extras.sub.forEach(function(x){ sh += '<tr><td>'+x.label+'</td><td class="num">'+f2(x.strat,2)+'%</td><td class="num">'+f2(x.static,2)+'%</td><td class="num">'+pct(x.strat-x.static,2)+'</td></tr>'; });
+  $('#subBody').innerHTML = sh;
+  // alt
+  var ah='';
+  P.extras.alt.forEach(function(a){ ah += '<tr'+(a.name==='沪深300 MA60'?' class="row-main"':'')+'><td>'+a.name+'</td><td class="num">'+f2(a.ann,2)+'%</td><td class="num">'+f2(a.vol,2)+'%</td><td class="num">'+f2(a.mdd,2)+'%</td><td class="num">'+f2(a.sharpe,3)+'</td><td class="num">'+a.flips+'</td></tr>'; });
+  $('#altBody').innerHTML = ah;
+  // sens
+  var ssh='';
+  P.sens.forEach(function(x){ ssh += '<tr'+(x.name.indexOf('±30pp（基准）')>=0?' class="row-main"':'')+'><td style="white-space:normal">'+x.name+'</td><td class="num">'+f2(x.total,1)+'%</td><td class="num">'+f2(x.ann,2)+'%</td><td class="num">'+f2(x.vol,2)+'%</td><td class="num">'+f2(x.mdd,2)+'%</td><td class="num">'+f2(x.sharpe,3)+'</td><td class="num">'+f2(x.calmar,3)+'</td><td class="num">'+f2(x.w_avg,1)+'%</td><td class="num">'+x.n_trades+'</td></tr>'; });
+  $('#sensBody').innerHTML = ssh;
+  // inferred
+  var ih='';
+  P.extras.inferred.forEach(function(x){ ih += '<tr><td>'+x.date+'</td><td class="num">'+f2(x.sig_temp,1)+'</td><td class="num">'+f2(x.frm,0)+'%</td><td class="num">'+f2(x.to,0)+'%</td></tr>'; });
+  $('#inferredBody').innerHTML = ih;
+  // top10
+  var th='';
+  P.extras.top10.forEach(function(x){ th += '<tr><td class="num">'+x.rank+'</td><td>'+x.date+'</td><td class="num">'+f2(x.ret,2)+'%</td><td class="num">'+f2(x.share,2)+'%</td><td class="num">'+f2(x.weight,1)+'%</td></tr>'; });
+  $('#top10Body').innerHTML = th;
+  var pills=''; [['2024',6],['2025',3],['2026',1]].forEach(function(p){ pills += '<span class="pill">'+p[0]+' 年　<b>'+p[1]+'</b> 天</span>'; });
+  pills += '<span class="pill">最早 <b>2024-09-27</b></span><span class="pill">最晚 <b>2026-06-18</b></span><span class="pill">跨度约 <b>21 个月</b></span>';
+  $('#topPills').innerHTML = pills;
+  var aft='<div class="g4" style="margin-top:10px">';
+  [['0',18.22],['1',P.extras.top10_after['1']],['3',P.extras.top10_after['3']],['5',P.extras.top10_after['5']],['10',P.extras.top10_after['10']]].forEach(function(p){
+    aft += '<div class="ls"><div class="k">'+(p[0]==='0'?'原策略':'删掉前 '+p[0]+' 天')+' 年化</div><div class="v">'+f2(p[1],2)+'%</div></div>';
+  });
+  aft += '</div><p class="note">其中 2 天是 57.5% / 90.3% 权重，其余 8 天都是 100% 满仓。';
+  $('#topAfter').innerHTML = aft;
+  // trades
+  var tr='';
+  P.trades.slice().reverse().forEach(function(t){
+    tr += '<tr><td>'+t[0]+'</td><td class="num">'+f2(t[1],0)+'%</td><td class="num">'+f2(t[2],0)+'%</td><td class="num">'+f2(t[3],0)+'%</td><td>'+t[6]+'</td><td class="num">'+t[5]+'</td><td class="num">'+f2(t[7],1)+'</td><td>'+t[4]+'</td></tr>';
+  });
+  $('#tradeBody').innerHTML = tr;
+  // checks
+  var ch='';
+  P.extras.checks.forEach(function(c){ ch += '<div class="kpi '+(c.ok?'green':'orange')+'"><div class="label">'+c.name+' <span class="tag '+(c.ok?'ok':'warn')+'">'+(c.ok?'通过':'未知')+'</span></div><div class="value" style="font-size:20px">'+c.val+'</div><div class="sub">'+c.note+'</div></div>'; });
+  $('#checkGrid').innerHTML = ch;
+  // dd
+  var x=P.extras.ddinfo;
+  $('#ddText').innerHTML = '<div class="g4">'
+    + '<div class="ls"><div class="k">峰值</div><div class="v" style="font-size:16px">'+x.peak+'</div></div>'
+    + '<div class="ls"><div class="k">谷底</div><div class="v" style="font-size:16px">'+x.trough+'</div></div>'
+    + '<div class="ls"><div class="k">回撤 / 用时</div><div class="v">'+f2(x.mdd,2)+'% / '+x.days+'日</div></div>'
+    + '<div class="ls"><div class="k">截至 12-07 还差</div><div class="v">'+f2(x.last_gap,2)+'%</div></div></div>'
+    + '<p class="note">未回前高（'+(x.recovered?'已回补 '+x.recovery:'截至数据末仍未回补')+'）；回前高需涨 '+f2(x.need_gain,2)+'%。最长水下：'+P.extras.longest_underwater.days+' 个交易日（'+P.extras.longest_underwater.start+' → '+P.extras.longest_underwater.end+'）。</p>';
+}
+
+// ---------- 参数实验室 ----------
+var EMA60 = (function(){
+  var out = new Array(N).fill(0);
+  for(var i=60;i<N;i++){ var sum=0; for(var k=i-60;k<i;k++) sum+=P.close[k]; out[i]=P.close[i-1]>sum/60?1:0; }
+  return out;
+})();
+function calcStats(nv){
+  var ret=[]; for(var i=1;i<nv.length;i++) ret.push(nv[i]/nv[i-1]-1);
+  var ann=Math.pow(nv[nv.length-1]/nv[0],243/(nv.length-1))-1;
+  var mean=ret.reduce(function(a,b){return a+b;},0)/ret.length;
+  var sd=Math.sqrt(ret.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/(ret.length-1));
+  var peak=nv[0], mdd=0;
+  for(var i=0;i<nv.length;i++){ peak=Math.max(peak,nv[i]); mdd=Math.min(mdd,nv[i]/peak-1); }
+  return {total:(nv[nv.length-1]-1)*100, ann:ann*100, vol:sd*Math.sqrt(243)*100, mdd:mdd*100, sharpe:(ann-0.02)/(sd*Math.sqrt(243)), calmar:ann/Math.abs(mdd)};
+}
+function simFromW(ww){
+  var post=ww[0]/100, nv=[1.0];
+  for(var i=1;i<N;i++){
+    var rr=post*R[i-1]+(1-post)*G[i-1];
+    nv.push(nv[nv.length-1]*(1+rr));
+    var dr=post*(1+R[i-1])/(post*(1+R[i-1])+(1-post)*(1+G[i-1]));
+    post=Math.abs(ww[i]-ww[i-1])>0.01?ww[i]/100:dr;
+  }
+  return nv;
+}
+var R=[],G=[];
+for(var i=1;i<N;i++){ R.push(P.navs.navR[i]/P.navs.navR[i-1]-1); G.push(P.navs.navG[i]/P.navs.navG[i-1]-1); }
+
+function refreshLab(){
+  var mode=document.getElementById('labMode').value;
+  var delta=Number(document.getElementById('labDelta').value);
+  var ww, nv, stt;
+  if(mode==='pure'){
+    nv=P.navs.navV; stt=calcStats(nv);
+  } else {
+    var EE = mode==='ma60' ? EMA60 : P.E;
+    ww=new Array(N); ww[0]=P.w[0];
+    for(var i=1;i<N;i++) ww[i]=Math.max(0,Math.min(100,P.wv[i]+delta*(2*EE[i-1]-1)));
+    nv=simFromW(ww); stt=calcStats(nv);
+    if(mode==='zw' && delta===30) stt={total:P.metrics[0].total,ann:P.metrics[0].ann,vol:P.metrics[0].vol,mdd:P.metrics[0].mdd,sharpe:P.metrics[0].sharpe,calmar:P.metrics[0].calmar};
+  }
+  if(mode==='pure') stt={total:P.metrics[1].total,ann:P.metrics[1].ann,vol:P.metrics[1].vol,mdd:P.metrics[1].mdd,sharpe:P.metrics[1].sharpe,calmar:P.metrics[1].calmar};
+  var diff=stt.ann-P.metrics[0].ann;
+  document.getElementById('labStats').innerHTML =
+    '<div class="ls"><div class="k">累计</div><div class="v">'+f2(stt.total,1)+'%</div></div>'+
+    '<div class="ls"><div class="k">年化</div><div class="v">'+f2(stt.ann,2)+'%</div></div>'+
+    '<div class="ls"><div class="k">波动</div><div class="v">'+f2(stt.vol,2)+'%</div></div>'+
+    '<div class="ls"><div class="k">最大回撤</div><div class="v">'+f2(stt.mdd,2)+'%</div></div>'+
+    '<div class="ls"><div class="k">夏普</div><div class="v">'+f2(stt.sharpe,3)+'</div></div>'+
+    '<div class="ls"><div class="k">相对原版年化</div><div class="v">'+(diff>=0?'+':'')+f2(diff,2)+'pp</div></div>';
+  document.getElementById('labHint').textContent = (mode==='zw'?'原版 E':'ma60'===mode?'沪深300 MA60（替换 E）':'纯估值：不用趋势，Δ 无效') + (mode==='pure'?'':' · Δ='+delta+'pp');
+  var opt={
+    animation:false,
+    legend:{top:0,left:60,itemWidth:18,itemHeight:3,textStyle:{fontSize:11,color:'#334155'},data:['当前情景','原版（Δ30 + ZW）']},
+    tooltip:{trigger:'axis',confine:true,backgroundColor:'rgba(15,23,42,.93)',borderWidth:0,textStyle:{color:'#e2ecf7',fontSize:12},
+      formatter:function(ps){var i=ps[0].dataIndex; var s='<b>'+P.dates[i]+'</b>'; ps.forEach(function(p){s+='<br>'+p.marker+p.seriesName+': <b>'+Number(p.value).toFixed(4)+'</b>';}); return s;}},
+    grid:{left:60,right:24,top:36,bottom:34},
+    xAxis:{type:'category',data:P.dates,boundaryGap:false,axisLabel:{fontSize:10,color:'#64748b',hideOverlap:true,formatter:function(v){return v.slice(0,7);}},axisLine:{lineStyle:{color:'#cbd5e1'}},axisTick:{show:false}},
+    yAxis:{type:'value',scale:true,axisLabel:{fontSize:10,color:'#64748b'},splitLine:{lineStyle:{color:'#eef2f7'}}},
+    dataZoom:[{type:'inside'}],
+    series:[
+      {name:'原版（Δ30 + ZW）',type:'line',data:P.navs.nav,showSymbol:false,lineStyle:{color:'#8b9bad',width:1.2,type:'dashed'},itemStyle:{color:'#8b9bad'}},
+      {name:'当前情景',type:'line',data:nv,showSymbol:false,lineStyle:{color:'#1f5fa8',width:2.1},itemStyle:{color:'#1f5fa8'}}
+    ]
+  };
+  if(mode==='zw' && delta===30){
+    opt.series[1].data=P.navs.nav;
+  }
+  if(!charts.lab) charts.lab=echarts.init(document.getElementById('labChart'));
+  charts.lab.setOption(opt,true);
+}
+document.getElementById('labMode').addEventListener('change',refreshLab);
+document.getElementById('labDelta').addEventListener('change',refreshLab);
+document.getElementById('labReset').addEventListener('click',function(){ document.getElementById('labMode').value='zw'; document.getElementById('labDelta').value='30'; refreshLab(); });
+
+// ---------- boot ----------
+fillTables();
+initCharts();
+refreshLab();
+
+// 如果 dataZoom 缩放后切到别的 section，重新 resize 一次无妨
+window.addEventListener('load', function(){ setTimeout(function(){ Object.keys(charts).forEach(function(k){ charts[k].resize(); }); }, 100); });
+</script>
+</body>
+</html>

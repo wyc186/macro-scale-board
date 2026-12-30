@@ -17,3 +17,9 @@
 - 20:00 `python nightly.py`（刷新六架快照 → 预测 → 重建看板 → 发布）
 
 看板由 `refresh_board.py` 从当前数据重建，构建完成后自动推送到本仓库。
+
+## 其他看板
+
+- 中证1000指增 · 机构信号复刻看板（004194 + 511880，日更）：https://wyc186.github.io/macro-scale-board/institution-timing-000852/
+  - 目录：institution-timing-000852/（dashboard.html = 旧版机构看板原文 + 新版区块；dashboard_004194.html = 新版独立页；report.html 研究报告）。
+  - 最新状态：数据截至 2026-12-29；推断信号 w=0%，年化 9.22%，最大回撤 −16.72%。
