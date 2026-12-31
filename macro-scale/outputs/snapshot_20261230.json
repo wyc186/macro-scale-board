@@ -8,13 +8,13 @@
       "subs": [
         {
           "name": "中国10Y",
-          "value": 1.5313,
-          "pct": 0.84,
+          "value": 1.5589,
+          "pct": 1.64,
           "n": 1250,
-          "score": 0.406,
+          "score": 0.365,
           "weight": 0.2,
           "rule": "水平z取负：利率越低分越高（连续，不截断到 ±1 档）",
-          "last_date": "2026-12-29",
+          "last_date": "2026-12-30",
           "note": "稳健 z（750日均值/MAD），截断 ±1；分位仅作参考",
           "forced_ok": false
         },
@@ -67,11 +67,11 @@
           "forced_ok": true
         }
       ],
-      "score": -0.269,
+      "score": -0.277,
       "direction": 0,
       "confidence": "低",
       "layer": "allocation",
-      "style_tilt": -0.269,
+      "style_tilt": -0.277,
       "style": "不表态",
       "regime": "紧缩",
       "base": {
@@ -90,17 +90,12 @@
             "name": "TIPS10Y连续60日>2.5%",
             "hold": true,
             "value": 2.87
-          },
-          {
-            "name": "下次FOMC隐含加息>=+25bp",
-            "hold": false,
-            "value": 21.9
           }
         ],
         "n_hold": 2,
         "rebuild": false
       },
-      "last_date": "2026-12-29"
+      "last_date": "2026-12-30"
     },
     {
       "id": "T3",
@@ -154,47 +149,47 @@
       "subs": [
         {
           "name": "商品情绪",
-          "value": 36.5,
+          "value": 44.6,
           "pct": null,
-          "n": 1209,
+          "n": 1210,
           "score": 0.0,
           "weight": 0.3333333333333333,
           "rule": "均值的一部分",
-          "last_date": "2026-12-29",
+          "last_date": "2026-12-30",
           "note": null,
           "forced_ok": true
         },
         {
           "name": "CTA仓位模拟",
-          "value": 10.2,
+          "value": 8.5,
           "pct": null,
-          "n": 1209,
+          "n": 1210,
           "score": 0.0,
           "weight": 0.3333333333333333,
           "rule": "均值的一部分",
-          "last_date": "2026-12-29",
+          "last_date": "2026-12-30",
           "note": null,
           "forced_ok": true
         },
         {
           "name": "宏观情绪",
-          "value": 8.5,
+          "value": 9.4,
           "pct": null,
-          "n": 1209,
+          "n": 1210,
           "score": 0.0,
           "weight": 0.3333333333333333,
           "rule": "均值的一部分",
-          "last_date": "2026-12-29",
+          "last_date": "2026-12-30",
           "note": null,
           "forced_ok": true
         }
       ],
-      "score": 0.632,
+      "score": 0.583,
       "direction": 1,
       "confidence": "中",
       "layer": "direction",
-      "mean": 18.4,
-      "last_date": "2026-12-29"
+      "mean": 20.8,
+      "last_date": "2026-12-30"
     },
     {
       "id": "T4",
@@ -249,37 +244,37 @@
       "subs": [
         {
           "name": "ERP",
-          "value": 6.36,
-          "pct": 52.5,
+          "value": 6.23,
+          "pct": 45.833333333333336,
           "n": 60,
           "score": 0,
           "weight": 0.45,
           "rule": "P>=80 +1 / P<=20 -1",
-          "last_date": "2026-12-29",
+          "last_date": "2026-12-30",
           "note": "1/PE-10Y，单位 pp",
           "forced_ok": false
         },
         {
           "name": "全A中位PB十年分位",
-          "value": 2.21,
-          "pct": 15.151515151515152,
+          "value": 2.17,
+          "pct": 13.446969696969697,
           "n": 264,
           "score": 1,
           "weight": 0.25,
           "rule": "<=20 +1 / >=80 -1",
-          "last_date": "2026-12-29",
+          "last_date": "2026-12-30",
           "note": "单位 %",
           "forced_ok": false
         },
         {
           "name": "隐含EPS同比",
-          "value": -11.11,
+          "value": -11.35,
           "pct": null,
           "n": 249,
           "score": -1,
           "weight": 0.3,
           "rule": ">=+8% +1 / <=-2% -1",
-          "last_date": "2026-12-29",
+          "last_date": "2026-12-30",
           "note": "单位 %",
           "forced_ok": true
         }
@@ -287,16 +282,16 @@
       "score": -0.05,
       "direction": 0,
       "confidence": "低",
-      "last_date": "2026-12-29"
+      "last_date": "2026-12-30"
     }
   ],
   "composite": {
-    "R": 0.553,
-    "D": 1,
+    "R": 0.543,
+    "D": 0,
     "N": 6,
-    "Wp": 0.574,
-    "Wm": 0.465,
-    "S": 0.109,
+    "Wp": 0.537,
+    "Wm": 0.453,
+    "S": 0.084,
     "scenario": "高冲突"
   },
   "validation": {
@@ -335,24 +330,23 @@
   "global_pricing": {
     "id": "T6",
     "name": "全球定价（交易层）",
-    "date": "2026-12-30",
+    "date": "2026-12-08",
     "panel_last": "2026-12-08",
     "panel_age_days": 22,
-    "score": -0.021,
+    "score": 0.0,
     "direction": 0,
-    "confidence": "中",
+    "confidence": "低",
     "missing": [
-      "SPX"
+      "加密(BTC/ETH/SOL)",
+      "SPX",
+      "GOLD"
     ],
-    "weights_used": {
-      "crypto": 0.692,
-      "gold": 0.308
-    },
+    "weights_used": {},
     "subs": [
       {
         "name": "加密风险偏好(BTC/ETH/SOL)",
-        "value": 0.512,
-        "score": 0.014,
+        "value": null,
+        "score": null,
         "weight": 0.45
       },
       {
@@ -363,8 +357,8 @@
       },
       {
         "name": "黄金定价(GOLD,正向)",
-        "value": 0.45,
-        "score": -0.1,
+        "value": null,
+        "score": null,
         "weight": 0.2
       }
     ],
@@ -372,40 +366,15 @@
   },
   "divergence": {
     "date": "2026-12-08",
-    "btc_p": 0.515,
+    "btc_p": null,
     "spx_p": null,
     "btc_minus_spx": null,
-    "state": "缺少盘口：SPX → 不算背离"
+    "state": "缺少盘口：BTC/SPX → 不算背离"
   },
   "policy_pricing": {
-    "meeting_end": "2027-01-28T04:59:00Z",
-    "title": "Fed Decision in January?",
-    "dist": {
-      "50+ bps decrease": 0.0045,
-      "25 bps decrease": 0.0035,
-      "No change": 0.115,
-      "25 bps increase": 0.875,
-      "50+ bps increase": 0.0065
-    },
-    "expected_bp": 21.9,
-    "vol24": 968319.370727
+    "error": "HTTPSConnectionPool(host='gamma-api.polymarket.com', port=443): Max retries exce"
   },
   "quadrant": {
-    "odds": {
-      "GOLD": 0.45,
-      "BTC": 0.515
-    },
-    "windows": {
-      "GOLD": {
-        "hours_to_resolve": 20.5,
-        "in_window": false
-      },
-      "BTC": {
-        "hours_to_resolve": 15.5,
-        "in_window": false
-      }
-    },
-    "valid": false,
-    "note": "不在任何品种的决策窗口内，p 可能已包含结果"
+    "error": "盘口不足"
   }
 }
